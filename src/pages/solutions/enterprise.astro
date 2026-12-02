@@ -1,0 +1,48 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout
+  title="Beacon RMM for enterprise and MSPs"
+  description="Open-source, auditable RMM with multi-company management, SSO and RBAC, running in your own Cloudflare account."
+  tag="// ENTERPRISE &amp; MSPS"
+  heading="Open source you can audit. Honest about its limits."
+  lead="Beacon serves a family network and a multi-customer MSP from the same code. Here's what you get, and what to check first."
+>
+<h2>Source you can audit</h2>
+<p class="feat-tag-line">Open source, in your own account</p>
+<p>Beacon is licensed AGPL-3.0, so your security team can read every line. It runs on Cloudflare Workers, D1, Durable Objects and R2 in your own account, and your data never passes through a vendor. Agent releases are signed with Ed25519, and the agent verifies them before it updates.</p>
+<p>Under the AGPL, if you modify Beacon and offer it to others as a service, you share your changes. Have your counsel review that if it applies to you.</p>
+<div class="chips"><span>AGPL-3.0</span><span>Your Cloudflare account</span><span>Signed agent releases</span><span>No vendor in the data path</span></div>
+<h2>Built for managing many customers</h2>
+<p class="feat-tag-line">Companies, policies and branding</p>
+<p>Organize devices under companies with their own contacts, locations and defaults. Target policies, jobs and patch windows at everything, a company, a device group or a single device. A company's policy fully replaces the global one for the same check type, so each customer can differ without affecting the rest.</p>
+<p>Store per-company variables and secrets for scripts, and set a company's consent rules and patch-management exclusions. Customize the dashboard's product name, logo, support link and color theme, and build shared dashboards from live widgets.</p>
+<div class="chips"><span>Multi-company</span><span>Company-scoped policy overrides</span><span>Company secrets</span><span>Branding</span><span>Shared dashboards</span></div>
+<h2>Access control and audit</h2>
+<p class="feat-tag-line">Roles, SSO and a documented authorization model</p>
+<p>Three roles (admin, technician, read-only), local accounts or Microsoft Entra ID SSO, and an activity log of changes. The authorization rules for every API route are written down in the repository, and the server enforces them. Dashboard visibility is only a convenience. Sensitive components can be marked admin-only, and remote-access consent can be required per company or per device.</p>
+<p>Secrets such as email credentials are encrypted at rest, and download links for deployed files are short-lived and tied to a single command.</p>
+<div class="chips"><span>RBAC</span><span>Entra ID SSO</span><span>Activity log</span><span>Admin-only components</span><span>Encrypted secrets</span></div>
+<p class="feat-note"><b>Good to know:</b> Roles apply across your Beacon team. They aren't scoped to individual companies yet.</p>
+<h2>The full RMM toolkit</h2>
+<p class="feat-tag-line">Remote access, monitoring, patching and automation</p>
+<p>The features that serve a home network serve a larger fleet: browser-based remote desktop with consent, Elevate and file transfer, interactive remote shell, eleven monitor types with debounced, rate-limited alerts, fleet-wide Windows patch management with maintenance windows and drift detection, scripted automation and MSI deployment.</p>
+<p>Alert emails carry stable subjects and identifying headers so a PSA can correlate open and resolved states, and webhooks are available for your own tooling.</p>
+<div class="chips"><span>Web Remote</span><span>Remote shell</span><span>Policy monitoring</span><span>Patch management</span><span>Automation</span><span>PSA-ready alerts</span></div>
+<p class="feat-note"><b>Good to know:</b> Beacon is in public beta. Windows and Linux are validated, and macOS is not yet. See <a href="/features#platforms" style="color:var(--primary);text-decoration:underline">platform support</a> for what is supported, and where.</p>
+<h2>Scale and cost</h2>
+<p class="feat-tag-line">Know the limits before you commit</p>
+<p>Beacon is built on Cloudflare's serverless platform, so there are no servers to patch and the control plane scales down to zero when idle. A single deployment is bounded by Cloudflare's per-database limits, which Beacon's scalability notes document openly: they matter for a single deployment with thousands of devices. The notes cover where the cost comes from and how we're reducing it.</p>
+<p>Costs are Cloudflare's, billed to you at their rates, with no per-endpoint license fee. Features that spend paid resources are opt-in and flagged first. For larger operators, a separate deployment per customer is the natural way to scale, and it's the model the hosted version is designed around.</p>
+<div class="chips"><span>Serverless</span><span>Opt-in paid features</span><span>No per-endpoint fee</span><span>Documented limits</span></div>
+<h2>Need help or hosting?</h2>
+<p class="feat-tag-line">Support and hosted options</p>
+<p>Synertek Cloud Services, the MSP behind the project, offers installation and support as a paid service. <a href="https://spirewick.com" style="color:var(--primary);text-decoration:underline">Spirewick</a> will offer a hosted version for teams that don't want to run their own Cloudflare account.</p>
+<div class="page-cta">
+  <h3>Try it on your own Cloudflare account</h3>
+  <p>Beacon RMM is open source and free to self-host. Advanced features are opt-in, and any Cloudflare cost is billed by Cloudflare, not us.</p>
+  <a class="btn" href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">Get Beacon on GitHub</a>
+  <a class="btn ghost" href="/features">See all features</a>
+  <a class="btn ghost" href="mailto:hello@runbeacon.net?subject=Beacon%20RMM%20for%20enterprise">Talk to us</a>
+</div>
+</PageLayout>

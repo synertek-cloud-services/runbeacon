@@ -1,51 +1,34 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import WaitlistForm from '../components/WaitlistForm.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout
-  title="Beacon RMM — open-source RMM, public beta"
-  description="Open-source, Cloudflare-native RMM agent. Live now — self-host free forever on your own infrastructure. Hosted cloud beta waitlist open."
+  title="Beacon RMM — open-source, enterprise-grade RMM that scales from home IT to large fleets"
+  description="Open-source RMM built for the people enterprise vendors overlook: home IT and small businesses can run it on Cloudflare's free tier, and the same auditable code runs multi-customer MSPs and enterprise teams. No subscription, no contract."
 >
 
-<!-- ── Nav ──────────────────────────────────────────────────────────────── -->
-<nav>
-  <div class="logo">
-    <img src="/brand-mark.svg" alt="" class="logo-mark" />
-    Beacon RMM
-  </div>
-  <div class="nav-right">
-    <a href="https://docs.runbeacon.net" class="nav-cta">Documentation</a>
-    <a href="https://github.com/synertek-cloud-services/beacon" class="nav-cta" target="_blank" rel="noopener noreferrer">
-      Source on GitHub
-    </a>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
-      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-      </svg>
-      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-    </button>
-  </div>
-</nav>
+<Nav />
 
 <!-- ── Hero ─────────────────────────────────────────────────────────────── -->
 <section class="hero">
   <div class="radar-field" id="radarField" aria-hidden="true"></div>
   <div class="hero-content">
     <span class="eyebrow">● PUBLIC BETA — AVAILABLE NOW ON GITHUB</span>
-    <h1>RMM that doesn't make you<br><span class="accent">commit before you're ready.</span></h1>
+    <h1>Enterprise RMM for the person<br><span class="accent">everyone calls when it breaks.</span></h1>
     <p class="sub">
-      Beacon RMM is an open-source, Cloudflare-native agent built by an MSP that
-      got tired of paying for enterprise licensing before the first client was even
-      onboarded. It's live now — install it, read the code, self-host free forever.
+      Beacon RMM is open-source remote management with enterprise features,
+      without enterprise pricing. If you're the one who ends up doing IT for
+      family or a small business, it runs 5–10 home devices or 30–50 business
+      machines on Cloudflare's free tier. The same code runs multi-customer MSPs, and every
+      line is open to audit. No subscription, no contract.
     </p>
     <a href="https://github.com/synertek-cloud-services/beacon" class="btn-primary" target="_blank" rel="noopener noreferrer">
       Get Beacon on GitHub
     </a>
-    <p class="form-note">MIT licensed. Built by an MSP that got tired of paying too.</p>
+    <p class="form-note">Open source, AGPL-3.0. Deploys to your own Cloudflare account.</p>
   </div>
 </section>
 
@@ -53,30 +36,61 @@ import WaitlistForm from '../components/WaitlistForm.astro';
 <div class="stat-strip">
   <div>
     <div class="stat-num">$0</div>
-    <div class="stat-label">to self-host, forever</div>
+    <div class="stat-label">to run, on Cloudflare's free tier</div>
   </div>
   <div>
-    <div class="stat-num">MIT</div>
-    <div class="stat-label">licensed core agent</div>
+    <div class="stat-num">200+</div>
+    <div class="stat-label">devices fit the free tier</div>
   </div>
   <div>
-    <div class="stat-num">Go</div>
-    <div class="stat-label">lightweight, single binary</div>
+    <div class="stat-num">AGPL</div>
+    <div class="stat-label">open source, no vendor in the middle</div>
   </div>
 </div>
 
-<!-- ── Cost comparison ───────────────────────────────────────────────────── -->
-<section>
+<!-- ── Who it's for ──────────────────────────────────────────────────────── -->
+<section id="who">
   <div class="section-inner">
     <div class="section-head">
-      <span class="section-tag">// THE PROBLEM</span>
-      <h2>The big vendors want a contract before you have clients.</h2>
+      <span class="section-tag">// WHO IT'S FOR</span>
+      <h2>Built for the people enterprise RMM overlooks. Ready for the ones it doesn't.</h2>
       <p>
-        Commercial RMM platforms front-load the cost. Licensing tiers, annual
-        commitments, per-seat minimums — you're paying enterprise prices before
-        you've proven the business. Beacon RMM flips that: run the open-source agent
-        yourself and pay nothing, or join the waitlist for our hosted cloud beta,
-        launching with no minimums and no long-term lock-in.
+        Home IT and small businesses are usually ignored by RMM vendors or
+        forced into enterprise pricing. Beacon RMM is built to serve them well.
+        The same software runs multi-customer MSPs and enterprise teams, and your
+        security team can audit every line, so there's room to grow.</p>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Home IT</h3>
+        <p>Mom's laptop, your brother's desktop, the kids' PCs. You're the one who knows computers. Remote in when they call, and keep an eye on updates and disk health.</p>
+      </div>
+      <div class="pillar">
+        <h3>Small business</h3>
+        <p>A 30–50 machine office doesn't need an enterprise contract. Get patching, monitoring, scripting, and remote access without the per-seat bill.</p>
+      </div>
+      <div class="pillar">
+        <h3>Enterprise &amp; larger MSPs</h3>
+        <p>Open source you can audit, running in your own Cloudflare account. Opt in to the advanced features you need and pay Cloudflare only for what you use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cost comparison ───────────────────────────────────────────────────── -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-tag">// WHAT IT COSTS</span>
+      <h2>You pay for what you use. Nobody takes a cut.</h2>
+      <p>
+        Beacon RMM is open source and runs in your own Cloudflare account, so
+        there's no subscription and nothing to pay us. Most small fleets fit
+        inside Cloudflare's free tier. Some advanced features can use paid
+        Cloudflare services — they're opt-in, you'll be warned before you turn
+        one on, and any cost is billed by Cloudflare directly, at Cloudflare's
+        rates.
       </p>
     </div>
 
@@ -86,21 +100,21 @@ import WaitlistForm from '../components/WaitlistForm.astro';
         <div class="compare-price">$3–5</div>
         <div class="compare-unit">per endpoint, per month</div>
         <ul class="compare-list">
-          <li><span class="mark">–</span> Cost scales with every device you add</li>
+          <li><span class="mark">–</span> Monthly bill that grows with every device</li>
+          <li><span class="mark">–</span> Minimums and annual contracts</li>
+          <li><span class="mark">–</span> Basic features gated behind higher tiers</li>
           <li><span class="mark">–</span> Closed source, vendor lock-in</li>
-          <li><span class="mark">–</span> Licensing tiers gate basic features</li>
-          <li><span class="mark">–</span> You never really own your monitoring stack</li>
         </ul>
       </div>
       <div class="compare-col highlight">
         <div class="compare-label">BEACON RMM</div>
-        <div class="compare-price">$0<span class="compare-price-or"> self-hosted</span></div>
-        <div class="compare-unit">or pay-as-you-grow hosted cloud</div>
+        <div class="compare-price">$0<span class="compare-price-or"> on the free tier</span></div>
+        <div class="compare-unit">paid features are opt-in, billed by Cloudflare</div>
         <ul class="compare-list">
-          <li><span class="mark">✓</span> Self-host free on Cloudflare's free tier — <a href="/calculator">run the numbers</a></li>
-          <li><span class="mark">✓</span> Open source — read it, fork it, audit it</li>
-          <li><span class="mark">✓</span> Hosted cloud (beta waitlist) with no minimums or annual contracts</li>
-          <li><span class="mark">✓</span> Your data, your infrastructure, your call</li>
+          <li><span class="mark">✓</span> 5–10 home devices or 30–50 business machines on Cloudflare's free tier — <a href="/calculator">run the numbers</a></li>
+          <li><span class="mark">✓</span> Enterprise features, with the costly ones opt-in and flagged up front</li>
+          <li><span class="mark">✓</span> No device cap, no contract, no minimums, nothing paid to us</li>
+          <li><span class="mark">✓</span> Open source — read it, fork it, audit it. Your data stays in your account</li>
         </ul>
       </div>
     </div>
@@ -108,15 +122,15 @@ import WaitlistForm from '../components/WaitlistForm.astro';
 </section>
 
 <!-- ── How it's built ────────────────────────────────────────────────────── -->
-<section>
+<section id="built">
   <div class="section-inner">
     <div class="section-head">
       <span class="section-tag">// HOW IT'S BUILT</span>
       <h2>A small agent, a fast control plane.</h2>
       <p>
-        No bloated Windows service eating half a gig of RAM. No monolithic
-        backend to babysit. Beacon RMM is built to be light on the endpoint and
-        cheap to run at scale.
+        No bloated Windows service eating half a gig of RAM. No server to
+        babysit. Beacon RMM is light on the endpoint and cheap to run, which is
+        how it stays inside the free tier.
       </p>
     </div>
 
@@ -139,7 +153,7 @@ import WaitlistForm from '../components/WaitlistForm.astro';
           </svg>
         </div>
         <h3>Cloudflare-native control plane</h3>
-        <p>Workers, D1, and Durable Objects handle orchestration — no servers to patch, scales down to zero when nothing's happening.</p>
+        <p>Workers, D1, and Durable Objects in your own Cloudflare account — no servers to patch, and it scales down to zero when nothing's happening.</p>
       </div>
       <div class="pillar">
         <div class="pillar-icon">
@@ -149,123 +163,61 @@ import WaitlistForm from '../components/WaitlistForm.astro';
           </svg>
         </div>
         <h3>Consent-aware remote access</h3>
-        <p>Tiered remote desktop with a privacy-mode system, so techs get in fast without users feeling watched.</p>
+        <p>Tiered remote desktop with a privacy-mode system, so you can get in fast without family or staff feeling watched.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Hosted cloud (beta) ───────────────────────────────────────────────── -->
-<section class="hosted-section">
+<!-- ── Professional services ─────────────────────────────────────────────── -->
+<section id="services">
   <div class="section-inner">
     <div class="section-head">
-      <span class="section-tag hosted-tag">// HOSTED CLOUD — BETA</span>
-      <span class="eyebrow hosted-badge">● BETA — NOT YET LAUNCHED</span>
-      <h2>Don't want to run the infrastructure yourself?</h2>
+      <span class="section-tag">// NEED A HAND?</span>
+      <h2>Free to run yourself. Or let an MSP set it up.</h2>
       <p>
-        We're building a hosted version of Beacon RMM — same agent, same open core,
-        but we run the Cloudflare control plane for you. Pay-as-you-grow, no
-        minimums, no annual contract. It's not live yet — join the waitlist and
-        we'll email you the moment the beta opens.
+        Beacon RMM is free and open source, and you can deploy it on your own.
+        If you'd rather not, Synertek Cloud Services, the MSP behind the
+        project, offers installation and ongoing support as a paid service.
+        We'll deploy it to your Cloudflare account, get your devices enrolled,
+        and be there when you have questions. The software stays yours, and you
+        still pay Cloudflare directly for whatever you use.
+      </p>
+    </div>
+    <a href="mailto:hello@runbeacon.net?subject=Beacon%20RMM%20installation%20and%20support" class="btn-primary">
+      Ask about installation &amp; support
+    </a>
+  </div>
+</section>
+
+<!-- ── Hosted cloud (beta) ───────────────────────────────────────────────── -->
+<section class="hosted-section" id="hosted">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-tag hosted-tag">// HOSTED BY SPIREWICK</span>
+      <span class="eyebrow hosted-badge">● NOT YET LAUNCHED</span>
+      <h2>Don't want to maintain your own infrastructure?</h2>
+      <p>
+        <a href="https://spirewick.com" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">Spirewick</a> bundles open-source MSP tools, Beacon RMM among them, into a paid hosted service.
+        It's the same open-source software, but we run the Cloudflare side for
+        you, so there's no account to set up and nothing to maintain. It isn't
+        live yet. Leave your email and we'll let you know when it opens.
       </p>
     </div>
 
     <WaitlistForm />
     <p class="form-note">
-      Prefer to run it yourself right now?
+      Rather run it on your own Cloudflare account, free?
       <a href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">Get Beacon on GitHub →</a>
     </p>
   </div>
 </section>
 
-<!-- ── Footer ────────────────────────────────────────────────────────────── -->
-<footer>
-  <div class="foot-left">
-    <img src="/brand-mark.svg" alt="" class="logo-mark" style="height:18px; width:auto;" aria-hidden="true" />
-    Beacon RMM — an open-source project, built by Synertek Cloud Services
-  </div>
-  <div class="foot-links">
-    <a href="https://docs.runbeacon.net">Documentation</a>
-    <a href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="mailto:hello@runbeacon.net">hello@runbeacon.net</a>
-  </div>
-</footer>
+<Footer />
 
 </Layout>
 
 <style>
-  /* ── Nav ──────────────────────────────────────────────────────────────── */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px clamp(20px, 5vw, 64px);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 18px;
-    font-weight: 600;
-    font-family: var(--font-display);
-  }
-
-  .logo-mark {
-    height: 26px;
-    width: auto;
-    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand) 60%, transparent))
-            drop-shadow(0 0 9px color-mix(in srgb, var(--brand) 35%, transparent));
-    animation: pulse-mark 2.4s ease-in-out infinite;
-    flex-shrink: 0;
-  }
-
-  @keyframes pulse-mark {
-    0%, 100% {
-      filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand) 60%, transparent))
-              drop-shadow(0 0 9px color-mix(in srgb, var(--brand) 35%, transparent));
-    }
-    50% {
-      filter: drop-shadow(0 0 5px color-mix(in srgb, var(--brand) 75%, transparent))
-              drop-shadow(0 0 14px color-mix(in srgb, var(--brand-light) 50%, transparent));
-    }
-  }
-
-  .nav-right { display: flex; align-items: center; gap: 18px; }
-
-  .theme-toggle {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: var(--text-dim);
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .theme-toggle:hover { color: var(--text); border-color: var(--text-faint); }
-  .theme-toggle svg { width: 16px; height: 16px; }
-
-  .nav-cta {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 9px 16px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    color: var(--text-dim);
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .nav-cta:hover { border-color: var(--text-faint); color: var(--text); }
-
   /* ── Hero ─────────────────────────────────────────────────────────────── */
   .hero {
     position: relative;
@@ -294,7 +246,7 @@ import WaitlistForm from '../components/WaitlistForm.astro';
   .hero-content {
     position: relative;
     z-index: 1;
-    max-width: 760px;
+    max-width: 860px;
   }
 
   .eyebrow {
@@ -320,7 +272,7 @@ import WaitlistForm from '../components/WaitlistForm.astro';
 
   .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(38px, 6vw, 68px);
+    font-size: clamp(34px, 5vw, 56px);
     font-weight: 600;
     line-height: 1.06;
     letter-spacing: -0.02em;
@@ -516,27 +468,6 @@ import WaitlistForm from '../components/WaitlistForm.astro';
   .hosted-section .section-inner { max-width: 620px; }
   .hosted-section .section-head { margin-bottom: 32px; margin-left: auto; margin-right: auto; }
 
-  /* ── Footer ───────────────────────────────────────────────────────────── */
-  footer {
-    padding: 40px clamp(20px, 5vw, 64px);
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .foot-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--text-faint);
-  }
-
-  .foot-links { display: flex; gap: 22px; font-size: 13px; color: var(--text-faint); }
-  .foot-links a:hover { color: var(--text-dim); }
 </style>
 
 <script>

@@ -1,0 +1,39 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout
+  title="Beacon RMM for home IT"
+  description="Remote access, monitoring and patching for the family and friends you support, running on Cloudflare's free tier."
+  tag="// HOME IT"
+  heading="You're the one who knows computers."
+  lead="Mom's laptop, your brother's desktop, the kids' PCs. Get in when they call, and see problems before they do, without paying an enterprise price."
+>
+<h2>When the phone rings</h2>
+<p class="feat-tag-line">Get in without the screen-sharing phone call</p>
+<p>Open the device in the dashboard and start Web Remote in a browser tab. You don't install a remote-desktop client, and nothing needs to be opened on their router. If you turn on end-user consent, Mom gets a prompt and clicks Yes before you see anything, so remote help stays something she agreed to.</p>
+<p>Need to install a printer driver on a standard user account? Elevate gives your session system-level access in one click, with no administrator password to hunt down. Send a file to their Desktop straight from the session, or browse the machine's drives and pull one back.</p>
+<div class="chips"><span>Browser-based remote desktop</span><span>Consent prompt</span><span>Elevate</span><span>File transfer</span><span>Sign-in screen access</span></div>
+<p class="feat-note"><b>Good to know:</b> Web Remote is for Windows machines. Windows and Linux machines also get a remote shell, and macOS agents exist but aren't validated yet. See <a href="/features#platforms" style="color:var(--primary);text-decoration:underline">platform support</a>.</p>
+<h2>Know before they call</h2>
+<p class="feat-tag-line">Quiet monitoring that only speaks up when it matters</p>
+<p>Beacon watches each device for low disk space, high CPU or memory, antivirus problems and a machine that has gone offline. A problem has to last a few minutes before it alerts, so a brief spike doesn't wake you at night. When it clears, the alert closes by itself.</p>
+<p>Alerts go to your email, and you can add a webhook. A flaky machine is rate-limited, so one bad laptop can't bury your inbox.</p>
+<div class="chips"><span>Low disk</span><span>Antivirus health</span><span>Device offline</span><span>CPU & memory</span><span>Email alerts</span></div>
+<h2>Keep everyone patched</h2>
+<p class="feat-tag-line">Windows updates without a Sunday afternoon</p>
+<p>See the missing updates across every Windows machine, approve or ignore each one once, and let a patch policy install them overnight in a window you choose. Beacon shows which machines are waiting on a reboot, and an endpoint tray prompts the user.</p>
+<p>Group devices by household or family branch using companies and device groups, so "Mom's house" and "Dad's house" each get their own settings.</p>
+<div class="chips"><span>Fleet-wide approval</span><span>Overnight install windows</span><span>Reboot tracking</span><span>Companies per household</span></div>
+<p class="feat-note"><b>Good to know:</b> Patching is Windows-only, and the scheduled-policy and reboot features are still experimental in the beta.</p>
+<h2>What it costs</h2>
+<p class="feat-tag-line">Free for a handful of devices</p>
+<p>A family fleet of 5 to 10 devices fits comfortably in Cloudflare's free tier, which today covers roughly 50 to 70 devices. There's no subscription and nothing paid to us. Some advanced features can use paid Cloudflare resources. They're off by default and you're warned before you turn one on.</p>
+<p>You run it in your own Cloudflare account: deploy the control plane once, then install the agent on each machine with an enrollment token. See the <a href="/calculator" style="color:var(--primary);text-decoration:underline">cost calculator</a> for your numbers.</p>
+<div class="chips"><span>$0 on the free tier</span><span>No subscription</span><span>Your account, your data</span></div>
+<div class="page-cta">
+  <h3>Try it on your own Cloudflare account</h3>
+  <p>Beacon RMM is open source and free to self-host. Advanced features are opt-in, and any Cloudflare cost is billed by Cloudflare, not us.</p>
+  <a class="btn" href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">Get Beacon on GitHub</a>
+  <a class="btn ghost" href="/features">See all features</a><a class="btn ghost" href="mailto:hello@runbeacon.net?subject=Beacon%20RMM%20installation%20and%20support">Want it set up for you?</a>
+</div>
+</PageLayout>

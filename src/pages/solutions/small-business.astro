@@ -1,0 +1,49 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+<PageLayout
+  title="Beacon RMM for small business"
+  description="Monitoring, patching, automation and remote access for 30–50 machines on Cloudflare's free tier. No per-seat pricing or contract."
+  tag="// SMALL BUSINESS"
+  heading="Real RMM, without the contract."
+  lead="A small office shouldn't need an enterprise agreement for a tool that keeps machines patched, monitored and reachable."
+>
+<h2>Run the whole office from one dashboard</h2>
+<p class="feat-tag-line">30 to 50 machines, one place to look</p>
+<p>Everything is in a single dashboard: which machines are online, what's installed on them, what's failing and what needs patching. Machines enroll with a token, and each company can auto-approve them or hold new ones for your review.</p>
+<p>Use device groups for the front desk, the shop floor or the finance team, and aim policies, jobs and patch windows at a whole company, a group, or one device.</p>
+<div class="chips"><span>Companies & locations</span><span>Device groups</span><span>Token enrollment</span><span>Approval workflow</span><span>Inventory</span></div>
+<ul class="tight">
+  <li><b>Inventory:</b> hardware, software, services and network for every device, refreshed daily and on demand, so you know what you have.</li>
+  <li><b>Remote access:</b> browser-based remote desktop for Windows machines and a remote shell for servers.</li>
+</ul>
+<h2>Patching and monitoring that runs itself</h2>
+<p class="feat-tag-line">The boring work that keeps an office up</p>
+<p>Approve Windows updates once for the whole fleet and install them in the maintenance windows you set, with automatic approval for the update classes you trust. A company that already manages updates another way, such as WSUS, can opt out.</p>
+<p>Monitors cover disk space, CPU, memory, antivirus, offline machines, ping, running processes, Windows services and software changes. Alerts email you, and webhooks are available.</p>
+<div class="chips"><span>Maintenance windows</span><span>Auto-approve by class</span><span>WSUS opt-out</span><span>11 monitor types</span><span>Email & webhooks</span></div>
+<p class="feat-note"><b>Good to know:</b> Disk, CPU, memory and offline monitors are supported on Windows and Linux. Ping, process, service and file-size monitors are experimental.</p>
+<h2>Automation and software deployment</h2>
+<p class="feat-tag-line">Script it once, run it everywhere</p>
+<p>Build a library of PowerShell and shell scripts with typed input variables. Run them on one machine or the whole office, now or at a scheduled time. A scheduled job picks its devices when it runs, so a new hire's machine is included automatically.</p>
+<p>Push MSI installers with silent-install arguments and detection rules, and keep admin credentials as company secrets rather than pasted into scripts. Mark powerful scripts admin-only, so a technician can see them but not run them.</p>
+<div class="chips"><span>Script library</span><span>Scheduled jobs</span><span>MSI deployment</span><span>Company secrets</span><span>Admin-only scripts</span></div>
+<p class="feat-note"><b>Good to know:</b> Recurring schedules aren't available yet, only one-time scheduled runs.</p>
+<h2>Access for the people who need it</h2>
+<p class="feat-tag-line">Roles, SSO and an audit trail</p>
+<p>Give your helpdesk person technician access and the owner read-only. Sign in with a local account or Microsoft Entra ID SSO. Every change lands in the activity log. Remote access can require staff consent per company, with a per-device override.</p>
+<p>Access roles apply to your whole Beacon team, and aren't scoped to individual companies.</p>
+<div class="chips"><span>Admin / technician / read-only</span><span>Entra ID SSO</span><span>Activity log</span><span>Staff consent</span></div>
+<h2>Pay for what you use</h2>
+<p class="feat-tag-line">No seats, no contract</p>
+<p>Beacon runs in your own Cloudflare account, and a fleet of 30 to 50 machines is the sort of size the free tier is built around. There's no per-seat pricing, no minimums, and nothing paid to us. Opt-in features that use paid Cloudflare services warn you first, and Cloudflare bills you directly for them.</p>
+<p>Prefer not to set it up yourself? Synertek Cloud Services offers installation and support as a paid service, and <a href="https://spirewick.com" style="color:var(--primary);text-decoration:underline">Spirewick</a> is planning a hosted version if you'd rather not run your own Cloudflare account.</p>
+<div class="chips"><span>No per-seat fees</span><span>No contract</span><span>Opt-in paid features</span></div>
+<div class="page-cta">
+  <h3>Try it on your own Cloudflare account</h3>
+  <p>Beacon RMM is open source and free to self-host. Advanced features are opt-in, and any Cloudflare cost is billed by Cloudflare, not us.</p>
+  <a class="btn" href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">Get Beacon on GitHub</a>
+  <a class="btn ghost" href="/features">See all features</a>
+  <a class="btn ghost" href="mailto:hello@runbeacon.net?subject=Beacon%20RMM%20installation%20and%20support">Ask about support</a>
+</div>
+</PageLayout>

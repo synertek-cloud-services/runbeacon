@@ -1,0 +1,56 @@
+---
+import Layout from './Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+interface Props { title: string; description: string; tag: string; heading: string; lead: string; }
+const { title, description, tag, heading, lead } = Astro.props;
+---
+<Layout title={title} description={description}>
+  <Nav />
+  <header class="page-hero">
+    <div class="page-inner">
+      <span class="page-tag">{tag}</span>
+      <h1>{heading}</h1>
+      <p class="page-lead">{lead}</p>
+    </div>
+  </header>
+  <main class="page-body"><div class="page-inner"><slot /></div></main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .page-hero { padding:clamp(56px,8vw,96px) clamp(20px,5vw,64px) 40px; }
+  .page-inner { max-width:1000px; margin:0 auto; }
+  .page-tag { font-family:var(--font-mono); font-size:12px; color:var(--success); display:block; margin-bottom:14px; }
+  .page-hero h1 { font-family:var(--font-display); font-size:clamp(32px,5vw,52px); font-weight:600; line-height:1.1; letter-spacing:-.02em; margin-bottom:18px; }
+  .page-lead { color:var(--text-dim); font-size:clamp(16px,2vw,18px); line-height:1.6; max-width:700px; }
+  .page-body { padding:20px clamp(20px,5vw,64px) 90px; }
+  .page-body h2 { font-family:var(--font-display); font-size:24px; font-weight:600; letter-spacing:-.01em; margin:48px 0 8px; scroll-margin-top:90px; }
+  .page-body h2:first-child { margin-top:8px; }
+  .page-body p { color:var(--text-dim); line-height:1.65; font-size:15.5px; max-width:720px; margin-bottom:12px; }
+  .page-body .group-label { font-family:var(--font-mono); font-size:12px; color:var(--primary); margin:56px 0 4px; display:block; }
+  .page-body ul.tight { list-style:none; margin:10px 0 0; max-width:720px; }
+  .page-body ul.tight li { color:var(--text-dim); font-size:15px; line-height:1.55; padding:8px 0 8px 22px; position:relative; border-top:1px solid var(--border); }
+  .page-body ul.tight li:first-child { border-top:none; }
+  .page-body ul.tight li::before { content:"✓"; position:absolute; left:0; color:var(--success); }
+  .page-body h2 + .feat-tag-line { margin-top:0; }
+  .feat-tag-line { font-family:var(--font-mono); font-size:12.5px; color:var(--text-faint); margin:0 0 14px !important; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 6px; max-width:760px; }
+  .chips span { font-family:var(--font-mono); font-size:11.5px; color:var(--primary); background:var(--primary-dim); border:1px solid color-mix(in srgb,var(--primary) 30%,transparent); padding:4px 10px; border-radius:20px; }
+  .page-body ul.tight li b { color:var(--text); font-weight:600; }
+  .feat-note { margin-top:14px; padding:12px 16px; border-left:3px solid var(--warning); background:var(--warning-dim); border-radius:0 8px 8px 0; font-size:14px !important; }
+  .feat-note b { color:var(--text); }
+  .support-wrap { overflow-x:auto; margin-top:16px; border:1px solid var(--border); border-radius:10px; max-width:820px; }
+  table.support { border-collapse:collapse; width:100%; min-width:560px; font-size:14px; }
+  table.support th, table.support td { text-align:left; padding:11px 14px; border-top:1px solid var(--border); color:var(--text-dim); }
+  table.support thead th { border-top:none; font-family:var(--font-mono); font-size:11.5px; color:var(--text-faint); background:var(--surface-2); }
+  table.support td:first-child { color:var(--text); }
+  table.support td.ok { color:var(--success); }
+  .page-cta { margin-top:56px; padding:28px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); }
+  .page-cta h3 { font-family:var(--font-display); font-size:20px; margin-bottom:8px; }
+  .page-cta p { margin-bottom:16px; }
+  .page-cta .btn { display:inline-block; padding:11px 22px; border-radius:8px; background:var(--primary); color:#fff; font-weight:600; font-size:14.5px; margin-right:10px; }
+  .page-cta .btn.ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+  .page-cta .btn:hover { background:var(--primary-hover); }
+  .page-cta .btn.ghost:hover { background:transparent; border-color:var(--text-faint); }
+</style>

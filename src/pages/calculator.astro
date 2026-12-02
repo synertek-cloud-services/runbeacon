@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Layout
@@ -7,28 +9,7 @@ import Layout from '../layouts/Layout.astro';
   description="How many endpoints can you monitor for free on Cloudflare's free tier? A calculator based on Beacon RMM's actual check-in behavior, traced from the open-source code."
 >
 
-<!-- ── Nav ──────────────────────────────────────────────────────────────── -->
-<nav>
-  <a class="logo" href="/">
-    <img src="/brand-mark.svg" alt="" class="logo-mark" />
-    Beacon RMM
-  </a>
-  <div class="nav-right">
-    <a href="https://docs.runbeacon.net" class="nav-cta">Documentation</a>
-    <a href="https://github.com/synertek-cloud-services/beacon" class="nav-cta" target="_blank" rel="noopener noreferrer">
-      Source on GitHub
-    </a>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
-      <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-      </svg>
-      <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-      </svg>
-    </button>
-  </div>
-</nav>
+<Nav />
 
 <!-- ── Header ───────────────────────────────────────────────────────────── -->
 <section class="calc-hero">
@@ -52,10 +33,6 @@ import Layout from '../layouts/Layout.astro';
         <label for="endpointRange">Monitored endpoints</label>
         <input type="number" id="endpointCount" min="1" max="5000" value="50" />
       </div>
-      <label class="calc-toggle">
-        <input type="checkbox" id="instantPush" checked />
-        <span>Agent v0.4.1+ with instant push <em>(default; uncheck for older agents that poll every 60 seconds)</em></span>
-      </label>
       <input type="range" id="endpointRange" min="1" max="1000" value="50" step="1" />
       <div class="calc-range-labels">
         <span>1</span>
@@ -99,13 +76,12 @@ import Layout from '../layouts/Layout.astro';
       <summary>How this is calculated</summary>
       <div class="calc-methodology-body">
         <p>
-          With <strong>instant push</strong> (agent v0.4.1+, the default), each
-          agent keeps one idle WebSocket open to a per-device Durable Object.
-          The server uses it to wake the agent the moment you open a remote
-          session or send a command, so the agent only needs to check in on
-          its own every <strong>4 minutes</strong> (360 times a day) to refresh
-          metrics. Older agents, or an agent whose socket has dropped, poll
-          every <strong>60 seconds</strong> (1,440 times a day). Each check-in
+          With <strong>instant push</strong>, each agent keeps one idle
+          WebSocket open to a per-device Durable Object. The server uses it to
+          wake the agent the moment you open a remote session or send a
+          command, so the agent only needs to check in on its own every
+          <strong>4 minutes</strong> (360 times a day) to refresh metrics.
+          Each check-in
           (<code>worker/src/routes/checkin.ts</code>) is:
         </p>
         <ul>
@@ -158,83 +134,11 @@ import Layout from '../layouts/Layout.astro';
   </div>
 </section>
 
-<!-- ── Footer ────────────────────────────────────────────────────────────── -->
-<footer>
-  <div class="foot-left">
-    <img src="/brand-mark.svg" alt="" class="logo-mark" style="height:18px; width:auto;" aria-hidden="true" />
-    Beacon RMM — an open-source project, built by Synertek Cloud Services
-  </div>
-  <div class="foot-links">
-    <a href="https://docs.runbeacon.net">Documentation</a>
-    <a href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="mailto:hello@runbeacon.net">hello@runbeacon.net</a>
-  </div>
-</footer>
+<Footer />
 
 </Layout>
 
 <style>
-  /* ── Nav (shared pattern) ─────────────────────────────────────────────── */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 22px clamp(20px, 5vw, 64px);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 18px;
-    font-weight: 600;
-    font-family: var(--font-display);
-    color: var(--text);
-  }
-
-  .logo-mark {
-    height: 26px;
-    width: auto;
-    filter: drop-shadow(0 0 3px color-mix(in srgb, var(--brand) 60%, transparent))
-            drop-shadow(0 0 9px color-mix(in srgb, var(--brand) 35%, transparent));
-    flex-shrink: 0;
-  }
-
-  .nav-right { display: flex; align-items: center; gap: 18px; }
-
-  .theme-toggle {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    color: var(--text-dim);
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .theme-toggle:hover { color: var(--text); border-color: var(--text-faint); }
-  .theme-toggle svg { width: 16px; height: 16px; }
-
-  .nav-cta {
-    font-size: 13px;
-    font-weight: 500;
-    padding: 9px 16px;
-    border-radius: 7px;
-    border: 1px solid var(--border);
-    color: var(--text-dim);
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .nav-cta:hover { border-color: var(--text-faint); color: var(--text); }
-
   /* ── Header ───────────────────────────────────────────────────────────── */
   .calc-hero {
     padding: clamp(50px, 8vw, 90px) clamp(20px, 5vw, 64px) 60px;
@@ -306,17 +210,6 @@ import Layout from '../layouts/Layout.astro';
     text-align: right;
   }
 
-  .calc-toggle {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 13.5px;
-    color: var(--text);
-    margin-bottom: 16px;
-    cursor: pointer;
-  }
-  .calc-toggle input { margin-top: 3px; accent-color: var(--primary); }
-  .calc-toggle em { color: var(--text-faint); font-style: normal; }
 
   #endpointRange {
     width: 100%;
@@ -435,31 +328,10 @@ import Layout from '../layouts/Layout.astro';
   }
 
   /* ── Footer ───────────────────────────────────────────────────────────── */
-  footer {
-    padding: 40px clamp(20px, 5vw, 64px);
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-
-  .foot-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    color: var(--text-faint);
-  }
-
-  .foot-links { display: flex; gap: 22px; font-size: 13px; color: var(--text-faint); }
-  .foot-links a:hover { color: var(--text-dim); }
 </style>
 
 <script>
   // ── Grounded in agent/cmd/agent/main.go and worker/src/routes/checkin.ts ──
-  const CHECKINS_PER_DAY_POLLING = 1440; // 60s interval (no instant push)
   const CHECKINS_PER_DAY_PUSH = 360; // 4-minute poll while the wake socket is up
   const WS_CONNECTS_PER_DAY = 48; // wake-socket (re)connects, each one a Worker request
   const D1_READS_PER_CHECKIN = 13;
@@ -479,9 +351,9 @@ import Layout from '../layouts/Layout.astro';
   const D1_PAID_INCLUDED_READS_MONTH = 25_000_000_000;
   const D1_PAID_OVERAGE_PER_MILLION_READ = 0.001;
 
-  function compute(endpoints: number, instantPush: boolean) {
-    const checkins = instantPush ? CHECKINS_PER_DAY_PUSH : CHECKINS_PER_DAY_POLLING;
-    const wsConnects = instantPush ? WS_CONNECTS_PER_DAY : 0;
+  function compute(endpoints: number) {
+    const checkins = CHECKINS_PER_DAY_PUSH;
+    const wsConnects = WS_CONNECTS_PER_DAY;
     const workerReqDay = endpoints * (checkins + wsConnects + DAILY_EXTRA_WORKER_REQ_PER_ENDPOINT) + CRON_BASELINE_WORKER_REQ_PER_DAY;
     const d1WritesDay = endpoints * checkins;
     const d1ReadsDay = endpoints * (checkins * D1_READS_PER_CHECKIN + CRON_OFFLINE_ALERT_READ_PER_ENDPOINT_PER_DAY);
@@ -518,7 +390,6 @@ import Layout from '../layouts/Layout.astro';
 
   const countInput = document.getElementById('endpointCount') as HTMLInputElement;
   const rangeInput = document.getElementById('endpointRange') as HTMLInputElement;
-  const pushInput = document.getElementById('instantPush') as HTMLInputElement;
   const verdictEl = document.getElementById('calcVerdict') as HTMLElement;
   const verdictBadge = document.getElementById('verdictBadge') as HTMLElement;
   const verdictText = document.getElementById('verdictText') as HTMLElement;
@@ -531,7 +402,7 @@ import Layout from '../layouts/Layout.astro';
   const readsBar = document.getElementById('metricReadsBar') as HTMLElement;
 
   function render(endpoints: number) {
-    const r = compute(endpoints, pushInput.checked);
+    const r = compute(endpoints);
 
     workerText.textContent = `${fmt(r.workerReqDay)} / ${fmt(WORKERS_FREE_REQ_DAY)}`;
     workerBar.style.width = `${pct(r.workerReqDay, WORKERS_FREE_REQ_DAY)}%`;
@@ -562,7 +433,6 @@ import Layout from '../layouts/Layout.astro';
 
   countInput.addEventListener('input', () => setEndpoints(Number(countInput.value) || 1));
   rangeInput.addEventListener('input', () => setEndpoints(Number(rangeInput.value)));
-  pushInput.addEventListener('change', () => setEndpoints(Number(countInput.value) || 1));
 
   render(Number(countInput.value));
 </script>

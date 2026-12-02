@@ -1,0 +1,133 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+---
+<PageLayout
+  title="Beacon RMM — features"
+  description="Browser-based remote desktop with consent, remote shell, policy-based monitoring, alerting, scripted automation, Windows patch management and multi-company administration. Open source, on Cloudflare."
+  tag="// FEATURES"
+  heading="Real RMM features, built to fit the free tier."
+  lead="Remote access, monitoring, automation and administration, in an open-source RMM that runs in your own Cloudflare account. Here is what each part does, and where the limits are."
+>
+<span class="group-label">// REMOTE & ACCESS</span>
+<h2 id="web-remote">Web Remote</h2>
+<p class="feat-tag-line">Browser-based remote desktop</p>
+<p>See and control a user's desktop from any browser tab. There's no client to install on your side and no inbound port to open on the endpoint. Open it from the device's page in the dashboard, and the session runs through your own Cloudflare account.</p>
+<p>It works on the live desktop of whoever is logged in, and it can show the Windows sign-in screen when nobody is logged in. On Windows Server, including RDS and AVD hosts with several sessions, you pick which session to join, including disconnected ones. Choose Console to get the logon screen.</p>
+<div class="chips"><span>Multi-monitor switching</span><span>Ctrl+Alt+Del</span><span>File upload & download</span><span>Keyboard shortcut menu</span><span>Fullscreen & paste</span><span>Server session picker</span></div>
+<ul class="tight">
+  <li><b>Multi-monitor:</b> switch displays inside the live session. The viewer resizes in place, with no reconnect.</li>
+  <li><b>File transfer:</b> upload to the logged-on user's Desktop, or browse the remote drives and download.</li>
+  <li><b>Ctrl+Alt+Del and shortcuts:</b> send Ctrl+Alt+Del to the sign-in screen, plus Ctrl+Shift+Esc, Alt+Tab, Alt+F4 and Windows-key combos.</li>
+  <li><b>Clear status:</b> if the remote display is unavailable (for example a minimized RDP window), you get a notice instead of a silent black screen.</li>
+</ul>
+<p class="feat-note"><b>Good to know:</b> Web Remote targets Windows endpoints. Clipboard sync from the remote machine back to you isn't built, and the end user's own UAC prompts can't be seen or clicked (see Elevate).</p>
+<h2 id="elevate">Elevate</h2>
+<p class="feat-tag-line">SYSTEM-level access, one click</p>
+<p>When you need more than the logged-in user can do, click Elevate inside a Web Remote session. Beacon relaunches the screen-share helper under the agent service's own SYSTEM account, so you get system-level access to the same desktop you were already looking at. There's no administrator password to enter and no stored credential to maintain, and it doesn't depend on whether the logged-in user is an administrator.</p>
+<p>Because the session follows the active desktop, you can see and click Windows UAC prompts that you trigger from the elevated session. Elevation opens as a new session in the background and only replaces the old one once it has connected, so a failed attempt never drops the connection you already have.</p>
+<div class="chips"><span>SYSTEM-level access</span><span>No credentials to store</span><span>Sees UAC prompts you trigger</span><span>Never drops your session</span></div>
+<p class="feat-note"><b>Good to know:</b> Elevate can't reliably see a UAC prompt the end user triggers on their own, such as launching an installer themselves. There's no separate admin-tools window. You reach Task Manager, Services and the rest through the desktop's own Start menu and right-click. Elevate is confirmed on real hardware for an administrator console user. A standard user is expected to behave the same, but that hasn't been exercised yet.</p>
+<h2 id="consent">End-user consent</h2>
+<p class="feat-tag-line">Remote access that doesn't feel like surveillance</p>
+<p>Without consent, a Web Remote session starts streaming with no notice to the person at the machine. You can require consent per company, with a per-device override. When it's on, the user gets a prompt and has to accept before anything is shown. A decline or a 30-second timeout ends the attempt, and you see that result in the dashboard right away.</p>
+<p>Elevating re-prompts, because it's a separate step up in access. For family and small offices, this keeps remote support honest.</p>
+<div class="chips"><span>Per-company default</span><span>Per-device override</span><span>Re-prompts on Elevate</span></div>
+<p class="feat-note"><b>Good to know:</b> Consent applies to Web Remote screen sessions. If nobody is signed in, there's no one to ask, so it connects without a prompt. Shell and tunnel sessions are covered by role-based access and the activity log instead.</p>
+<h2 id="remote-shell">Remote shell & TCP tunnels</h2>
+<p class="feat-tag-line">Terminal and port access with no open ports</p>
+<p>Open a real interactive shell in the browser: a PTY-backed PowerShell on Windows, or your default shell (bash, sh) on Linux. Sessions are relayed through a Cloudflare Durable Object. The agent makes an outbound connection and listens on no port, so you don't open an inbound firewall rule.</p>
+<p>The same relay carries TCP tunnel sessions, so you can reach a service on or behind an endpoint without exposing it. The agent is also woken the moment you open a session, rather than waiting for its next check-in.</p>
+<div class="chips"><span>In-browser terminal</span><span>PowerShell / bash / sh</span><span>Outbound-only</span><span>TCP tunnel sessions</span></div>
+<p class="feat-note"><b>Good to know:</b> Interactive shell is validated on Windows Server and on Linux (Ubuntu 24.04). macOS is implemented but not yet validated.</p>
+<h2 id="enrollment">Device enrollment & approval</h2>
+<p class="feat-tag-line">Add a device in a few minutes</p>
+<p>Install the agent with a server URL and an enrollment token. It enrolls, then reports CPU, memory, disk, uptime and antivirus status. Each agent keeps one idle connection open to a per-device Durable Object, so the server wakes it the instant you open a session or send a command. The agent then only needs to check in on its own every 4 minutes, which is what keeps a small fleet inside Cloudflare's free tier. Each company can auto-approve new devices or hold them for manual review, so a stray install never joins your fleet unnoticed.</p>
+<p>The agent is a single Go binary for Windows, Linux and macOS. It is signed and self-updating. You can restart the agent, reboot a device, or uninstall the agent remotely.</p>
+<div class="chips"><span>Token enrollment</span><span>Auto-approve or manual</span><span>Signed self-updates</span><span>Remote restart / reboot / uninstall</span></div>
+<p class="feat-note"><b>Good to know:</b> Windows and Linux are validated for enrollment and check-in. macOS has collectors and an installer but hasn't been validated on real hardware yet.</p>
+<span class="group-label">// MONITORING & INSIGHT</span>
+<h2 id="monitoring">Policy-based monitoring</h2>
+<p class="feat-tag-line">Eleven check types, assigned by policy</p>
+<p>Define policies globally or per company, each made of one or more monitors. A company policy fully replaces the global one for the same check type, so a client with unusual needs gets their own without touching anyone else's.</p>
+<p>Beacon ships sensible defaults: antivirus health, low disk space, device offline, high memory, high CPU, and Windows Update drift.</p>
+<div class="chips"><span>Disk space</span><span>CPU & memory</span><span>Antivirus health</span><span>Online / offline</span><span>Ping latency & loss</span><span>Process running</span><span>Windows service</span><span>File size</span><span>Software change</span><span>Update drift</span></div>
+<ul class="tight">
+  <li><b>Sampled checks</b> (disk, CPU, memory, antivirus) are evaluated by a cron job against the last check-in. They stay cheap on the free tier.</li>
+  <li><b>Agent-measured checks</b> (ping, process, service, file size) are assigned to the agent, measured on the endpoint, and reported on the next check-in.</li>
+  <li><b>Software monitors</b> fire when a named application is installed, uninstalled, or changes version.</li>
+</ul>
+<p class="feat-note"><b>Good to know:</b> Agent-measured monitors (ping, process, service, file size) are an opt-in switch, because they spend free-tier budget. Disk, CPU, memory and offline monitors are supported on Windows and Linux. Ping, process, file-size and software monitors are still experimental. The Windows service monitor is Windows-only.</p>
+<h2 id="alerting">Alerting</h2>
+<p class="feat-tag-line">Alerts that don't cry wolf</p>
+<p>A condition has to hold for the time you set before an alert opens, and the alert resolves itself when things recover. Every alert shows in the dashboard. Email and webhook notifications are opt-in per monitor.</p>
+<p>Flapping monitors are rate-limited, so one unstable machine can't flood your inbox. Alert emails keep a stable subject across open and resolved, plus headers a PSA can use to match them up.</p>
+<div class="chips"><span>Sustained-condition debounce</span><span>Auto-resolve</span><span>Email</span><span>Webhooks</span><span>Flap protection</span></div>
+<ul class="tight">
+  <li><b>Email providers:</b> Amazon SES, Resend or Mailgun, one active at a time, with credentials encrypted at rest.</li>
+  <li><b>Recipients:</b> any Beacon user who opts in, plus standalone addresses that don't need an account.</li>
+</ul>
+<p class="feat-note"><b>Good to know:</b> Webhooks are an opt-in switch. They're fire-and-forget and unsigned. Put a relay in front of the URL if the receiver needs to verify the sender.</p>
+<h2 id="inventory">Inventory auditing</h2>
+<p class="feat-tag-line">Know what you're supporting</p>
+<p>A full snapshot of each device's hardware, installed software, services and network, taken on enrollment, every 24 hours, and on demand. Hardware detail includes BIOS serial, manufacturer and model, motherboard, display adapters, installed and usable RAM, Windows version and domain, and whether it's a virtual machine.</p>
+<p>The snapshots also drive the software-change monitors and the patch view, so you see what changed and when.</p>
+<div class="chips"><span>Hardware</span><span>Software</span><span>Services</span><span>Network</span><span>24h + on-demand</span></div>
+<p class="feat-note"><b>Good to know:</b> Some Linux hardware fields depend on DMI tools and permissions. Empty fields stay empty rather than guessed.</p>
+<span class="group-label">// OPERATIONS & ADMIN</span>
+<h2 id="automation">Scripted automation</h2>
+<p class="feat-tag-line">Build it once, run it anywhere</p>
+<p>Keep a library of reusable script components, run them on one device or a thousand, now or on a schedule. Scheduled jobs pick their target devices when they run, so a device enrolled tomorrow is included in a job aimed at "all devices".</p>
+<p>Components take typed input variables (text, selection, yes/no, date), and you can store company-level variables and secrets for scripts to use. Output matching rules flag a run as a warning without failing it.</p>
+<div class="chips"><span>Component library</span><span>Input variables</span><span>Company secrets</span><span>Scheduled jobs</span><span>Per-device output</span><span>Run as system or logged-in user</span></div>
+<ul class="tight">
+  <li><b>Quick Jobs:</b> run a component on a device straight from its page.</li>
+  <li><b>Application components:</b> push an MSI installer with silent-install arguments and detection rules. Files are stored in a private bucket and handed out only through short-lived, command-scoped downloads.</li>
+  <li><b>Admin-only components:</b> mark a script as admin-only so technicians can see it but not run it.</li>
+</ul>
+<p class="feat-note"><b>Good to know:</b> Application (MSI) components are an opt-in switch. Jobs run as system or root. Running as the logged-in user works on Windows only, in PowerShell. Recurring schedules aren't available yet, only one-time scheduled runs.</p>
+<h2 id="patching">Patch management</h2>
+<p class="feat-tag-line">Windows Update, under your control</p>
+<p>Scan every Windows device for missing updates and decide once, fleet-wide, whether each update is approved or ignored. Install approved updates on demand, or let a patch policy install them in maintenance windows you define, with automatic approval for the update classifications you trust. The reboot-needed state shows across the fleet, and an endpoint tray prompts the user.</p>
+<p>Beacon can take over Windows' own Automatic Updates and Microsoft Update, and it alerts you when a domain policy or a local admin quietly turns them back on. Companies that manage updates another way, such as WSUS, can opt out entirely. Hyper-V hosts are held out of sweep-style policies so one bad reboot can't take down every VM.</p>
+<div class="chips"><span>Fleet-wide approval</span><span>Maintenance windows</span><span>Auto-approve by class</span><span>Reboot handling</span><span>Drift detection</span><span>Hyper-V host protection</span></div>
+<ul class="tight">
+  <li><b>Software uninstall:</b> remove an application silently from a device where it can be done safely.</li>
+  <li><b>Third-party updates:</b> an opt-in sweep that runs winget to update other applications.</li>
+</ul>
+<p class="feat-note"><b>Good to know:</b> Patching is Windows-only, and taking over Windows and Microsoft Update is an opt-in switch. Scan, approval and manual install are supported. Policy dispatch, reboot behavior and Update management are still experimental.</p>
+<h2 id="admin">Multi-company & administration</h2>
+<p class="feat-tag-line">One dashboard, many customers</p>
+<p>Organize devices into companies with contacts and locations, group them any way you like, and set defaults per company. Target policies and jobs at everything, a company, a device group, or individual devices.</p>
+<p>Access is three levels: admin, technician and read-only. Sign in with a local account or Microsoft Entra ID SSO. Every action lands in the activity log. You can brand the dashboard with your own colors, name and logo, and build shared dashboards from live widgets.</p>
+<div class="chips"><span>Companies & contacts</span><span>Device groups</span><span>Admin / technician / read-only</span><span>Entra ID SSO</span><span>Activity log</span><span>Custom branding</span><span>Custom fields</span><span>Shared dashboards</span></div>
+<h2 id="costs">Free-tier friendly by design</h2>
+<p class="feat-tag-line">Costs that stay yours and stay small</p>
+<p>The core features are built to fit Cloudflare's free tier, which the calculator models at roughly 240 devices. Anything that spends free-tier budget is an opt-in switch, and a fresh install starts with all of them off. Turning one on shows a notice that a paid Cloudflare plan may be needed. Nothing is paywalled in the open-source project, and any Cloudflare cost is billed by Cloudflare, not by us.</p>
+<p>The five opt-in switches are network discovery, application components (MSI deployment), webhooks, Windows and Microsoft Update management, and agent-measured monitors (ping, process, service, file size).</p>
+<p>See how far your fleet goes in the <a href="/calculator" style="color:var(--primary);text-decoration:underline">cost calculator</a>.</p>
+
+<h2 id="platforms">Platform support</h2>
+<p class="feat-tag-line">Honest status for the beta</p>
+<p>Windows and Linux are the validated platforms. macOS collectors and a LaunchDaemon installer exist, but they haven't been tested on real Apple hardware, so we don't call them supported.</p>
+<div class="support-wrap"><table class="support">
+<thead><tr><th>Capability</th><th>Windows</th><th>Linux</th><th>macOS</th></tr></thead>
+<tbody>
+<tr><td>Enrollment, check-in, core metrics</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Disk, CPU, memory, offline monitors</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Inventory audit</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Jobs as system / root</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Interactive remote shell</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Web Remote desktop</td><td class="ok">Windows only</td><td>Not available</td><td>Not available</td></tr>
+<tr><td>Patch scan, approval, install</td><td class="ok">Supported</td><td>n/a</td><td>n/a</td></tr>
+<tr><td>Remote restart, reboot, uninstall</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Email and webhook alerts</td><td>Experimental</td><td>Experimental</td><td>Not validated</td></tr>
+</tbody></table></div>
+<p style="margin-top:14px">The full, current matrix is in the <a href="https://docs.runbeacon.net" style="color:var(--primary);text-decoration:underline">documentation</a>.</p>
+
+<div class="page-cta">
+  <h3>Try it on your own Cloudflare account</h3>
+  <p>Beacon RMM is open source and free to self-host. Advanced features are opt-in, and any Cloudflare cost is billed by Cloudflare, not us.</p>
+  <a class="btn" href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">Get Beacon on GitHub</a>
+  <a class="btn ghost" href="/calculator">Run the numbers</a>
+</div>
+</PageLayout>

@@ -1,12 +1,13 @@
 # RunBeacon — Marketing Site
 
 ## Project
-Marketing site for Beacon RMM — an open-source, Cloudflare-native RMM agent
-that has shipped a public beta (self-hostable now via GitHub) and can also be
-run as a hosted SaaS (not yet launched — waitlist only). Lives at
-runbeacon.net. This site will also host the SaaS login for the hosted version
-(separate, in-progress work — not covered by this doc's landing-page sections
-below).
+Marketing site for Beacon RMM — an open-source (AGPL-3.0), Cloudflare-native RMM
+that has shipped a public beta and is self-hosted on the user's own Cloudflare
+account. Lives at runbeacon.net. A paid hosted version will be offered by
+Spirewick (spirewick.com, a separate commercial platform bundling open-source
+MSP tools — Beacon, Keep, etc.), and Synertek Cloud Services offers paid
+installation and support. This site may also host a SaaS login later (separate,
+in-progress work — not covered here).
 
 ## Naming conventions (critical — don't mix these up)
 - **Beacon RMM** — the product/brand name. Used everywhere the product is
@@ -21,24 +22,41 @@ below).
   (`synertek-cloud-services/beacon`). Lowercase in URLs and code references only.
 - **rmm.cloud.synertekcs.com** — Synertek's internal Beacon instance. Not
   related to this repo.
+- **Spirewick** — the hosted/commercial platform (spirewick.com). Mentioned in
+  the hosted section only; its billing is undecided, so never state prices.
+- **Synertek Cloud Services** — the MSP behind the project; sells installation
+  and support. Footer credit and the services section.
 
-## Positioning (established session 2, restructured session 3)
-The pitch is **no startup commitment**, not "no per-endpoint pricing." Beacon RMM
-hosted will charge per endpoint but with no minimums, no annual contracts, no
-large buy-in. Self-hosting the agent is free forever. The problem with
-incumbents is front-loaded cost and licensing tiers that gate basic features
-before you've proven the business.
+## Positioning (rewritten session 4)
+**Audience:** the people RMM vendors overlook or force into enterprise pricing —
+home IT ("the computer guy" who ends up supporting family; 5–10 devices) and
+small businesses (30–50 machines) — with enterprise-grade features. The software
+is also used for multi-customer MSPs and enterprise teams, and is auditable; say
+that, but don't promise "stable and safe at any scale". Beacon's own docs limit a
+single deployment (D1, thousands of devices) and roles aren't company-scoped.
+The focus is the underserved end. Don't claim specific large-scale numbers.
 
-**OSS-first structure (session 3):** the hero leads with the open-source
-project — primary CTA is a GitHub link ("Get Beacon on GitHub"), badged
-"PUBLIC BETA — AVAILABLE NOW" since it's genuinely live and self-hostable
-today. The hosted/SaaS cloud offering is a separate, visually distinct
-section further down the page (`--surface-brand` background, `--warning`-
-colored badge reading "BETA — NOT YET LAUNCHED"), and the email waitlist form
-lives only there — OSS users don't need to sign up for anything, they just
-go to GitHub. Don't reintroduce the waitlist form to the hero or blend hosted-
-cloud messaging back into OSS copy; the two offerings are at different
-availability stages and the page should say so clearly.
+**Cost story:** open source, runs in the user's own Cloudflare account, fits the
+Cloudflare free tier (calculator model: ~240 devices, with 4-minute check-ins and
+instant push). Features that spend budget
+are opt-in flags, off on fresh installs (see `beacon/CLAUDE.md` Feature Flags).
+Don't mention older agents, v0.4.1, or 60s polling — pre-0.4.1 was testing;
+the site describes only the current behavior. No subscription, contract, minimums or
+device cap, and nothing is paid to us. Advanced features that spend paid
+Cloudflare resources are opt-in, flagged before enabling, and billed by
+Cloudflare directly. "You pay for what you use. Nobody takes a cut."
+
+**Paid options (not the product):** Synertek installation/support (mailto CTA,
+no prices) and Spirewick hosted (waitlist, "not yet launched", no prices).
+The waitlist form lives only in the hosted section.
+
+**License:** AGPL-3.0 (verified from `beacon/LICENSE`). Never say MIT. Don't
+claim "no license key / no phone-home" without checking the code first.
+
+**Competitor context:** NetLock RMM is similar (open core, free 25-device
+community edition, paid €55/mo). Differences to lean on: no device cap, cost
+goes to Cloudflare not the vendor, home/small-biz focus. Don't name them on the
+site.
 
 ## Stack
 - **Framework:** Astro 5 with `@astrojs/cloudflare` adapter (SSR mode for the
@@ -80,12 +98,19 @@ availability stages and the page should say so clearly.
 src/
   layouts/Layout.astro          HTML shell — data-theme="dark" default,
                                 theme toggle script, meta/OG tags
+  layouts/PageLayout.astro      Content-page shell (hero + Nav + Footer + shared
+                                page styles) for /features and /solutions/*
   pages/
-    index.astro                 Single page — all sections inline with
-                                scoped <style> block
+    index.astro                 Home — all sections inline with scoped <style>
+    features.astro              Feature detail; anchors match Nav deep links
+    solutions/{home-it,small-business,enterprise}.astro
+    calculator.astro            Free-tier cost calculator
     api/subscribe.ts            POST endpoint — D1 insert + SES emails
                                 export const prerender = false
   components/
+    Nav.astro                   Announcement bar, Features mega-menu, Solutions
+                                dropdown, mobile hamburger menu (+ its styles)
+    Footer.astro                Shared footer
     WaitlistForm.astro          Email input + submit, fetch to /api/subscribe,
                                 inline success/error states
   styles/global.css             CSS custom properties (dark/light themes),
@@ -120,14 +145,22 @@ wrangler.toml                   Pages config, D1 binding, plain-text vars
 - **WaitlistForm:** Uses inline styles (not Tailwind classes) to inherit CSS
   custom properties. Plain `<script>` with direct DOM IDs.
 
+## Mobile-first
+Mobile is the priority. Nav collapses to a hamburger below 1100px. Check any
+change at 390px width (no horizontal overflow). Playwright's cached Chromium
+works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
+`astro dev` server and screenshot with a script kept in the scratchpad.
+
 ## Functional requirements status
 - [x] Email waitlist signup — D1 insert works
 - [x] SES confirmation email — wired, pending AWS production access approval
 - [x] Dark/light theme toggle — session-only
-- [x] Responsive to mobile
+- [x] Responsive to mobile (hamburger nav, verified at 390px)
+- [x] Features / Solutions dropdowns and sub-pages
+- [ ] Nav menu content must stay limited to features documented in `beacon/README.md`
 - [x] Deployed to Cloudflare Pages, runbeacon.net
 
-## Compliance todos (before sending launch email)
+## Compliance todos (before sending launch email — now a Spirewick hosted launch)
 - [ ] Unsubscribe endpoint (`/api/unsubscribe`) + link in launch email
 - [ ] Physical mailing address in launch email (CAN-SPAM)
 - [ ] SNS bounce/complaint notifications → email alert
