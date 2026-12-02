@@ -48,6 +48,39 @@ import Footer from '../components/Footer.astro';
   </div>
 </div>
 
+<!-- ── Product screenshots ───────────────────────────────────────────────── -->
+<section id="product">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-tag">// SEE IT</span>
+      <h2>One dashboard for every device and customer.</h2>
+      <p>
+        Companies, devices, alerts, patching and remote access in a single
+        console that runs in your own Cloudflare account. These screenshots use
+        a fictional demo fleet.
+      </p>
+    </div>
+
+    <figure class="shot shot-main">
+      <img src="/screens/dashboard.jpg" width="2160" height="1350" loading="lazy"
+           alt="Beacon RMM dashboard showing total devices, online count, active alerts, and charts for operating systems, device classes and antivirus status across three demo companies." />
+    </figure>
+
+    <div class="shot-row">
+      <figure class="shot">
+        <img src="/screens/devices.jpg" width="2160" height="900" loading="lazy"
+             alt="Beacon RMM device list showing hostname, company, operating system, class, agent version and status for each device." />
+        <figcaption>Every device, grouped by company</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="/screens/alerts.jpg" width="2160" height="660" loading="lazy"
+             alt="Beacon RMM alerts list with critical, high and moderate priority alerts for offline, CPU and disk space conditions." />
+        <figcaption>Alerts that open, escalate and resolve on their own</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ── Who it's for ──────────────────────────────────────────────────────── -->
 <section id="who">
   <div class="section-inner">
@@ -366,6 +399,19 @@ import Footer from '../components/Footer.astro';
   }
 
   .section-head p { color: var(--text-dim); font-size: 16px; line-height: 1.6; }
+
+  /* ── Product screenshots ──────────────────────────────────────────────── */
+  .shot { margin: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font-size: 13px; color: var(--text-dim); padding: 12px 16px; border-top: 1px solid var(--border); }
+  .shot-main { margin-bottom: 28px; }
+  .shot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 860px) {
+    .shot-row { grid-template-columns: 1fr; }
+    .shot { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .shot img { width: 760px; max-width: none; }
+    .shot figcaption { position: sticky; left: 0; }
+  }
 
   /* ── Cost comparison ──────────────────────────────────────────────────── */
   .compare {
