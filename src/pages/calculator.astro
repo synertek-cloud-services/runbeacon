@@ -118,9 +118,9 @@ import Footer from '../components/Footer.astro';
           request. A typical check-in measures about 2 ms (median, from
           Cloudflare's own analytics on a real deployment); a check-in that
           also reports command results or has many agent-measured monitors
-          assigned uses more. This was the real free-tier problem in earlier
-          versions (about 9 ms median) and is why alert evaluation now runs on
-          the scheduled job instead of inside each check-in.
+          assigned uses more. Alert evaluation runs on the scheduled job
+          rather than inside each check-in, which keeps check-ins well under
+          the limit.
         </p>
         <p>
           <strong>Load-tested.</strong> We ran the current Worker on a real
