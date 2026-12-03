@@ -88,7 +88,7 @@ site.
 - **Env vars in Pages (plain-text):** `FROM_EMAIL=hello@runbeacon.net`,
   `TEAM_NOTIFY_EMAIL=hello@runbeacon.net`, `AWS_REGION=us-west-2`
 - **Secrets in Pages:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
-- **SES production access:** requested, pending AWS approval (submitted session 2)
+- **SES production access:** granted (account is out of the sandbox)
 - **IAM user:** `runbeacon-ses` with `AmazonSESFullAccess`
 - **Cloudflare creds:** `.envrc` at project root sets `CLOUDFLARE_API_TOKEN`
   and `CLOUDFLARE_ACCOUNT_ID` for the synertek account (direnv)
@@ -153,7 +153,7 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 
 ## Functional requirements status
 - [x] Email waitlist signup — D1 insert works
-- [x] SES confirmation email — wired, pending AWS production access approval
+- [x] SES confirmation email — wired, production access granted
 - [x] Dark/light theme toggle — session-only
 - [x] Responsive to mobile (hamburger nav, verified at 390px)
 - [x] Features / Solutions dropdowns and sub-pages
