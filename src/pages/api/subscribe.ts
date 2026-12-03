@@ -105,11 +105,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
 </table>
 </body></html>`.trim();
 
+    const safeEmail = email.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const teamHtml = `
-<div style="font-family:sans-serif;max-width:480px;color:#14171c;">
-  <h2 style="color:#1e47c2;margin:0 0 12px;">New Beacon RMM hosted signup</h2>
-  <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-</div>`.trim();
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"></head>
+<body style="margin:0;padding:0;background:#0c0e16;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0c0e16" style="background:#0c0e16;">
+ <tr><td align="center" style="padding:24px 16px;">
+  <table role="presentation" width="480" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:480px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;">
+   <tr><td bgcolor="#141720" style="background:#141720;border:1px solid #282d40;border-radius:12px;padding:24px 28px;">
+    <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#2dcfa0;font-family:'SFMono-Regular',Consolas,monospace;margin:0 0 10px;">New hosted signup</div>
+    <div style="font-size:20px;font-weight:700;color:#e6e9f5;margin:0 0 6px;word-break:break-all;"><a href="mailto:${safeEmail}" style="color:#e6e9f5;text-decoration:none;">${safeEmail}</a></div>
+    <div style="font-size:13.5px;line-height:1.6;color:#a2a8c1;">Joined the Beacon RMM hosted (Spirewick) waitlist via runbeacon.net.</div>
+   </td></tr>
+  </table>
+ </td></tr>
+</table>
+</body></html>`.trim();
 
     try {
       // Trim: secrets pasted into the dashboard/CLI often carry a trailing newline,
