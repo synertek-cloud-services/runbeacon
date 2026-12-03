@@ -65,24 +65,45 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   if (!isDuplicate && env.AWS_ACCESS_KEY_ID) {
+    // Email clients ignore CSS vars and web fonts: hardcoded dark-theme values from
+    // global.css, table layout, system font stack, PNG logo (no SVG support).
     const userHtml = `
-<div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#faf9f6;border-radius:10px;overflow:hidden;border:1px solid #e4e2dc;">
-  <div style="background:#1e47c2;padding:28px 32px;">
-    <h1 style="color:#ffffff;font-size:20px;margin:0;font-weight:700;">You're on the hosted Beacon RMM list.</h1>
-  </div>
-  <div style="padding:28px 32px;background:#ffffff;">
-    <p style="margin:0 0 16px;color:#5b6470;line-height:1.6;">
-      We'll email you when the hosted version of Beacon RMM from Spirewick launches. No
-      newsletters, no drip sequences, just that one email.
-    </p>
-    <p style="margin:0 0 16px;color:#5b6470;line-height:1.6;">
-      You don't have to wait, though — the open-source agent is live today. Self-host it
-      free, right now, at
-      <a href="https://github.com/synertek-cloud-services/beacon" style="color:#1e47c2;">github.com/synertek-cloud-services/beacon</a>.
-    </p>
-    <p style="margin:0;color:#8b93a0;font-size:13px;">— Beacon RMM, an open-source project from Synertek Cloud Services</p>
-  </div>
-</div>`.trim();
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="color-scheme" content="dark light"><meta name="supported-color-schemes" content="dark light"></head>
+<body style="margin:0;padding:0;background:#0c0e16;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0c0e16" style="background:#0c0e16;">
+ <tr><td align="center" style="padding:32px 16px;">
+  <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;">
+   <tr><td style="padding:0 0 20px 4px;">
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+     <td style="vertical-align:middle;padding-right:10px;"><img src="https://runbeacon.net/email-mark.png" width="22" height="38" alt="" style="display:block;border:0;"></td>
+     <td style="vertical-align:middle;font-size:19px;font-weight:600;color:#e6e9f5;letter-spacing:-0.2px;">Beacon RMM</td>
+    </tr></table>
+   </td></tr>
+   <tr><td bgcolor="#141720" style="background:#141720;border:1px solid #282d40;border-radius:12px;padding:0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+     <tr><td height="3" style="height:3px;line-height:3px;font-size:0;background:#7c3aed;border-radius:12px 12px 0 0;">&nbsp;</td></tr>
+     <tr><td style="padding:32px 32px 8px;">
+      <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#2dcfa0;font-family:'SFMono-Regular',Consolas,monospace;margin:0 0 12px;">You're on the list</div>
+      <h1 style="margin:0 0 16px;font-size:24px;line-height:1.25;font-weight:700;color:#e6e9f5;">Hosted Beacon RMM is coming.</h1>
+      <p style="margin:0 0 16px;font-size:15px;line-height:1.65;color:#a2a8c1;">We'll email you once, when Beacon RMM hosted by Spirewick launches. No newsletters, no drip sequences.</p>
+      <p style="margin:0 0 24px;font-size:15px;line-height:1.65;color:#a2a8c1;">You don't have to wait. Beacon RMM is open source and available today: run it on your own Cloudflare account, free tier included.</p>
+     </td></tr>
+     <tr><td style="padding:0 32px 32px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+       <td bgcolor="#4169e1" style="background:#4169e1;border-radius:8px;"><a href="https://github.com/synertek-cloud-services/beacon" style="display:inline-block;padding:12px 22px;font-size:15px;font-weight:600;color:#ffffff;text-decoration:none;">Self-host Beacon RMM</a></td>
+      </tr></table>
+     </td></tr>
+    </table>
+   </td></tr>
+   <tr><td style="padding:20px 4px 0;font-size:12.5px;line-height:1.6;color:#7f86a3;">
+    Beacon RMM is an open-source project from Synertek Cloud Services.<br>
+    Questions? Reply to this email or write <a href="mailto:hello@runbeacon.net" style="color:#a2a8c1;">hello@runbeacon.net</a>.
+   </td></tr>
+  </table>
+ </td></tr>
+</table>
+</body></html>`.trim();
 
     const teamHtml = `
 <div style="font-family:sans-serif;max-width:480px;color:#14171c;">
