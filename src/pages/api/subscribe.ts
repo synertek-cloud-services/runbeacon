@@ -116,7 +116,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
    <tr><td bgcolor="#141720" style="background:#141720;border:1px solid #282d40;border-radius:12px;padding:24px 28px;">
     <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#2dcfa0;font-family:'SFMono-Regular',Consolas,monospace;margin:0 0 10px;">New hosted signup</div>
     <div style="font-size:20px;font-weight:700;color:#e6e9f5;margin:0 0 6px;word-break:break-all;"><a href="mailto:${safeEmail}" style="color:#e6e9f5;text-decoration:none;">${safeEmail}</a></div>
-    <div style="font-size:13.5px;line-height:1.6;color:#a2a8c1;">Joined the Beacon RMM hosted (Spirewick) waitlist via runbeacon.net.</div>
+    <div style="font-size:13.5px;line-height:1.6;color:#a2a8c1;">Joined the Beacon RMM hosted (Spirewick) waitlist from the website.</div>
    </td></tr>
   </table>
  </td></tr>
