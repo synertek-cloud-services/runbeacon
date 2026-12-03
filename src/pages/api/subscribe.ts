@@ -91,20 +91,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
 </div>`.trim();
 
     try {
+      // Trim: secrets pasted into the dashboard/CLI often carry a trailing newline,
+      // which corrupts the SigV4 Authorization header.
+      const region = env.AWS_REGION.trim();
       const aws = new AwsClient({
-        accessKeyId: env.AWS_ACCESS_KEY_ID,
-        secretAccessKey: env.AWS_SECRET_ACCESS_KEY,
+        accessKeyId: env.AWS_ACCESS_KEY_ID.trim(),
+        secretAccessKey: env.AWS_SECRET_ACCESS_KEY.trim(),
         service: 'ses',
-        region: env.AWS_REGION,
+        region,
       });
-      const endpoint = `https://email.${env.AWS_REGION}.amazonaws.com/v2/email/outbound-emails`;
+      const endpoint = `https://email.${region}.amazonaws.com/v2/email/outbound-emails`;
 
       await Promise.all([
         sesEmail(aws, endpoint, env.FROM_EMAIL, email, "You're on the hosted Beacon RMM list", userHtml),
         sesEmail(aws, endpoint, env.FROM_EMAIL, env.TEAM_NOTIFY_EMAIL, `Beacon RMM hosted signup — ${email}`, teamHtml),
       ]);
-    } catch {
-      console.error('SES send error for', email);
+    } catch (err: unknown) {
+      console.error('SES send error for', email, err instanceof Error ? err.message : err);
       // Email failure is non-fatal — subscriber is already saved in D1
     }
   }
