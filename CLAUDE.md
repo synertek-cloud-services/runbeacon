@@ -86,7 +86,7 @@ site.
 - **D1 database:** `runbeacon-db` (ID: `509aef3f-58a4-4f8e-b7cb-9fb3b8d221ed`)
   — schema applied (local and remote)
 - **Env vars in Pages (plain-text):** `FROM_EMAIL=hello@runbeacon.net`,
-  `TEAM_NOTIFY_EMAIL=hello@runbeacon.net`, `AWS_REGION=us-west-2`
+  `TEAM_NOTIFY_EMAIL=jeremys@codenexus.org` (set in wrangler.toml), `AWS_REGION=us-west-2`
 - **Secrets in Pages:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
 - **SES production access:** granted (account is out of the sandbox)
 - **IAM user:** `runbeacon-ses` with `AmazonSESFullAccess`
