@@ -98,7 +98,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
    </td></tr>
    <tr><td style="padding:20px 4px 0;font-size:12.5px;line-height:1.6;color:#7f86a3;">
     Beacon RMM is an open-source project from Synertek Cloud Services.<br>
-    Questions? Reply to this email or write <a href="mailto:hello@runbeacon.net" style="color:#a2a8c1;">hello@runbeacon.net</a>.
+    Signed up by mistake? Reply to this email and we'll remove you.<br>
+    Questions? Write <a href="mailto:hello@runbeacon.net" style="color:#a2a8c1;">hello@runbeacon.net</a>.
    </td></tr>
   </table>
  </td></tr>
