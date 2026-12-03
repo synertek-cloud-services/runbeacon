@@ -38,7 +38,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 <p>Open a real interactive shell in the browser: a PTY-backed PowerShell on Windows, or your default shell (bash, sh) on Linux. Sessions are relayed through a Cloudflare Durable Object. The agent makes an outbound connection and listens on no port, so you don't open an inbound firewall rule.</p>
 <p>The same relay carries TCP tunnel sessions, so you can reach a service on or behind an endpoint without exposing it. The agent is also woken the moment you open a session, rather than waiting for its next check-in.</p>
 <div class="chips"><span>In-browser terminal</span><span>PowerShell / bash / sh</span><span>Outbound-only</span><span>TCP tunnel sessions</span></div>
-<p class="feat-note"><b>Good to know:</b> Interactive shell is validated on Windows Server and on Linux (Ubuntu 24.04). macOS is implemented but not yet validated.</p>
+<p class="feat-note"><b>Good to know:</b> Interactive shell works on Windows Server (experimental: terminal output alignment is currently offset) and is validated on Linux (Ubuntu 24.04). macOS is implemented but not yet validated.</p>
 <h2 id="enrollment">Device enrollment & approval</h2>
 <p class="feat-tag-line">Add a device in a few minutes</p>
 <p>Install the agent with a server URL and an enrollment token. It enrolls, then reports CPU, memory, disk, uptime and antivirus status. Each agent keeps one idle connection open to a per-device Durable Object, so the server wakes it the instant you open a session or send a command. The agent then only needs to check in on its own every 4 minutes, which is what keeps a small fleet inside Cloudflare's free tier. Each company can auto-approve new devices or hold them for manual review, so a stray install never joins your fleet unnoticed.</p>
@@ -116,7 +116,7 @@ import PageLayout from '../layouts/PageLayout.astro';
 <tr><td>Disk, CPU, memory, offline monitors</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
 <tr><td>Inventory audit</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
 <tr><td>Jobs as system / root</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
-<tr><td>Interactive remote shell</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
+<tr><td>Interactive remote shell</td><td>Experimental</td><td class="ok">Supported</td><td>Not validated</td></tr>
 <tr><td>Web Remote desktop</td><td class="ok">Windows only</td><td>Not available</td><td>Not available</td></tr>
 <tr><td>Patch scan, approval, install</td><td class="ok">Supported</td><td>n/a</td><td>n/a</td></tr>
 <tr><td>Remote restart, reboot, uninstall</td><td class="ok">Supported</td><td class="ok">Supported</td><td>Not validated</td></tr>
