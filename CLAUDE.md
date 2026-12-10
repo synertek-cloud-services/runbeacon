@@ -136,10 +136,12 @@ wrangler.toml                   Pages config, D1 binding, plain-text vars
   in `subscribe.ts`. Endpoint: `https://email.${AWS_REGION}.amazonaws.com/v2/email/outbound-emails`.
   SES v2 JSON body format. Email failures are non-fatal — subscriber already
   saved in D1 before email attempt.
-- **Email templates:** Use light theme color values hardcoded as inline styles
-  (not CSS vars — email clients don't support them). White background, primary
-  blue (`#1e47c2`) header/accents, `#5b6470` body text. Safe across all email
-  clients.
+- **Email templates:** Dark-theme values from `global.css`, hardcoded as inline
+  styles with `bgcolor` attributes and table layout (email clients don't support
+  CSS vars or web fonts). Background `#0c0e16`, card `#141720`, border
+  `#282d40`, text `#e6e9f5`/`#a2a8c1`, button `#4169e1`, mono label `#2dcfa0`.
+  Logo is `public/email-mark.png` (no SVG in email). Avoid bare domains in body
+  text: Gmail auto-links them in default blue.
 - **Env access:** `(locals as { runtime?: { env?: Env } }).runtime?.env` —
   Cloudflare adapter pattern.
 - **WaitlistForm:** Uses inline styles (not Tailwind classes) to inherit CSS
@@ -153,7 +155,7 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 
 ## Functional requirements status
 - [x] Email waitlist signup — D1 insert works
-- [x] SES confirmation email — wired, production access granted
+- [x] SES confirmation + team notification emails — verified end to end (2026-12-02)
 - [x] Dark/light theme toggle — session-only
 - [x] Responsive to mobile (hamburger nav, verified at 390px)
 - [x] Features / Solutions dropdowns and sub-pages
@@ -162,6 +164,7 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 
 ## Compliance todos (before sending launch email — now a Spirewick hosted launch)
 - [ ] Unsubscribe endpoint (`/api/unsubscribe`) + link in launch email
+  (the confirmation email already says "reply and we'll remove you")
 - [ ] Physical mailing address in launch email (CAN-SPAM)
 - [ ] SNS bounce/complaint notifications → email alert
 - Deletion requests: honor by removing row from D1, contact via hello@runbeacon.net
@@ -173,8 +176,10 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 
 ## Deployment commands
 ```bash
-pnpm release   # builds + deploys to Cloudflare Pages
+pnpm release   # builds + deploys to Cloudflare Pages (load .envrc first)
 ```
+Secrets (`wrangler pages secret put ...`) must be entered in a normal terminal:
+Claude Code's `!` prefix has no interactive input and stores junk.
 
 ## Notes
 - Keep Synertek's involvement present but secondary — footer credit is fine,

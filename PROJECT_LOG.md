@@ -80,3 +80,63 @@
    - `/api/unsubscribe?token=xxx` endpoint + D1 delete
    - Unsubscribe link in launch email template
    - Physical mailing address in launch email (CAN-SPAM)
+
+---
+
+## Session 4 — 2026-12-02 to 2026-12-09
+
+### What we finished
+- **Repositioned the site** for home IT ("the person everyone calls when it
+  breaks", 5–10 devices) and small business (30–50 machines), with
+  enterprise-grade features on the Cloudflare free tier. MSP/enterprise use is
+  mentioned without scale promises. Spirewick hosted and Synertek install/support
+  are the paid options, with no prices.
+- **Multi-page site with NetLock-style nav:** announcement bar, Features
+  mega-menu, Solutions dropdown, hamburger below 1100px. New pages:
+  `features.astro`, `solutions/{home-it,small-business,enterprise}.astro`.
+  Shared `PageLayout.astro`, `Nav.astro`, `Footer.astro`. Checked at 390px.
+- **Accuracy pass against the beacon repo:** AGPL-3.0 (not MIT); Elevate is
+  SYSTEM-token relocation with no second window; 4-minute check-ins with
+  instant push (~240 devices on the free tier); five opt-in feature flags;
+  sign-in screen and Console session for Web Remote. Removed every mention of
+  older agents, v0.4.1, 60s polling and fallback, including the calculator's
+  "early versions" wording.
+- **Product screenshots** (`public/screens/*.jpg`) from the new beacon
+  `harry-potter` demo world.
+- **Waitlist emails fixed.** They had never sent: the `AWS_ACCESS_KEY_ID` Pages
+  secret held stray command output (72 chars starting `np`). A new
+  `runbeacon-ses` access key was created, both secrets re-entered, and the old
+  never-used key deleted. Verified end to end.
+- **Emails restyled** to the site's dark palette (table layout, system fonts,
+  flame logo as `public/email-mark.png`). The confirmation has a "reply and we'll
+  remove you" line. The team notification escapes the subscriber address.
+- **Ravi (`ravi@rithvikenterprises.com`)**, the one outside signup, was sent the
+  confirmation he missed in November; his original `created_at` was restored.
+- **Build fixes:** removed `.npmrc` (`shamefully-hoist=false` made every `npx`
+  print `npm warn`); moved `onlyBuiltDependencies` to `allowBuilds` in
+  `pnpm-workspace.yaml` (pnpm 11). `pnpm build` and `pnpm release` work again.
+- **Windows remote shell** is listed as Experimental on the features page:
+  works on Windows Server (`dir` tested in the browser shell), output
+  alignment is offset.
+
+### Key technical decisions
+- **Dark-theme emails** replace the session-2 light template, to match the
+  site. Hardcoded hex values from `global.css`, `bgcolor` attributes, PNG logo
+  (no SVG in email). Rendered correctly in Gmail and the user's webmail client.
+- **SES errors are logged with the reason** (`subscribe.ts`), and credentials
+  are trimmed. The form still returns success when email fails.
+- **Waitlist form kept** now that SES works.
+
+### Gotchas
+- **Interactive commands can't take input through Claude Code's `!` prefix.**
+  `wrangler pages secret put` reads no prompt there and stores junk. Run it in
+  a normal terminal from the project directory (direnv loads `.envrc`).
+- `git status` shows `ahead N` after pushing to the HTTPS URL directly; the
+  tracking ref is stale, not the remote.
+- `gh pr checks` here has no `--json` flag.
+
+### Next steps
+1. Before the Spirewick launch email: `/api/unsubscribe` endpoint, mailing
+   address, SNS bounce/complaint alerts.
+2. Optional: social preview (`og:image`), "First Steps" → docs quick-start,
+   nav "Pricing" → "Cost".
