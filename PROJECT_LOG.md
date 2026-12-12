@@ -110,8 +110,8 @@
 - **Emails restyled** to the site's dark palette (table layout, system fonts,
   flame logo as `public/email-mark.png`). The confirmation has a "reply and we'll
   remove you" line. The team notification escapes the subscriber address.
-- **Ravi (`ravi@rithvikenterprises.com`)**, the one outside signup, was sent the
-  confirmation he missed in November; his original `created_at` was restored.
+- **The one outside signup** was sent the confirmation missed in November; the
+  original `created_at` was restored.
 - **Build fixes:** removed `.npmrc` (`shamefully-hoist=false` made every `npx`
   print `npm warn`); moved `onlyBuiltDependencies` to `allowBuilds` in
   `pnpm-workspace.yaml` (pnpm 11). `pnpm build` and `pnpm release` work again.
@@ -151,3 +151,30 @@
 - Honeypot and too-fast hits return success without storing or emailing.
 - **Not done:** double opt-in confirmation, cleanup of the three junk rows, deploy.
   Merging does not publish; deploy with `pnpm release`.
+
+## Session — 2026-12-12 (later) — Production deploy and cleanup
+
+### What we finished
+- **Spam protection is live.** `main` (75264be, PR #4) is deployed to production.
+  `TURNSTILE_SECRET_KEY` is set. A real submission passed Turnstile, was stored,
+  and sent both the confirmation and the team notification. This supersedes the
+  "Not done: deploy, cleanup" line in the entry above.
+- **Old deployments deleted.** Every earlier deployment URL still served its old
+  build. All were removed, including a stray preview; only the current
+  production deployment remained.
+- **Waitlist cleaned.** Removed the junk signups and the owner's test entries
+  from `subscribers` and `engagement_log`. One outside signup remains.
+
+### Gotchas
+- `pnpm release` from a detached HEAD (such as a fresh worktree of
+  `origin/main`) deploys a **preview**, not production. Release from `main`.
+- Preview deployments use the **production D1** database but have no secrets, so
+  they skip Turnstile and send no email.
+- Deploying a fix does not close old deployment URLs. After tightening the spam
+  checks, delete the older deployments.
+- Don't test by POSTing made-up addresses to a deployed `/api/subscribe`.
+
+### Next steps
+1. Before the Spirewick launch email: the compliance todos in `CLAUDE.md`.
+2. `git fetch` over SSH failed (`publickey`) from the Claude Code shell; check
+   the key or agent.
