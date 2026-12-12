@@ -10,6 +10,26 @@ interface Env {
   AWS_ACCESS_KEY_ID: string;
   AWS_SECRET_ACCESS_KEY: string;
   AWS_REGION: string;
+  TURNSTILE_SECRET_KEY?: string;
+}
+
+const MIN_FILL_MS = 3000;
+
+async function verifyTurnstile(secret: string, token: unknown, ip: string | null): Promise<boolean> {
+  if (typeof token !== 'string' || !token) return false;
+  const form = new FormData();
+  form.append('secret', secret);
+  form.append('response', token);
+  if (ip) form.append('remoteip', ip);
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: form,
+    });
+    return ((await res.json()) as { success?: boolean }).success === true;
+  } catch {
+    return false;
+  }
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
@@ -19,11 +39,31 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Server configuration error.' }, 500);
   }
 
-  let body: { email?: unknown };
+  let body: { email?: unknown; website?: unknown; renderedAt?: unknown; 'cf-turnstile-response'?: unknown };
   try {
     body = (await request.json()) as typeof body;
   } catch {
     return json({ error: 'Invalid request body.' }, 400);
+  }
+
+  // Bot traps: return success so bots get no signal. Nothing is stored or emailed.
+  if (typeof body.website === 'string' && body.website.length > 0) {
+    return json({ success: true }, 200);
+  }
+  const renderedAt = Number(body.renderedAt);
+  if (Number.isFinite(renderedAt) && Date.now() - renderedAt < MIN_FILL_MS) {
+    return json({ success: true }, 200);
+  }
+
+  if (env.TURNSTILE_SECRET_KEY) {
+    const human = await verifyTurnstile(
+      env.TURNSTILE_SECRET_KEY,
+      body['cf-turnstile-response'],
+      request.headers.get('CF-Connecting-IP')
+    );
+    if (!human) {
+      return json({ error: 'Verification failed. Please reload and try again.' }, 400);
+    }
   }
 
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
@@ -32,7 +72,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Email is required.' }, 400);
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json({ error: 'Please enter a valid email address.' }, 400);
   }
 
