@@ -1,7 +1,7 @@
 ---
 // Inline email waitlist form — wired to /api/subscribe
 // Public by design; the secret lives only in the Pages secret TURNSTILE_SECRET_KEY.
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGsztlY5kjAvOtld';
 ---
 
 <div id="waitlist-wrap">
