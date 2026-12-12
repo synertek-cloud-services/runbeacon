@@ -140,3 +140,14 @@
    address, SNS bounce/complaint alerts.
 2. Optional: social preview (`og:image`), "First Steps" → docs quick-start,
    nav "Pricing" → "Cost".
+
+## Session — 2026-12-12 — Waitlist spam hardening
+
+- **Problem:** three junk signups landed on 2026-12-12 and each triggered a confirmation
+  email from `hello@runbeacon.net` to a stranger's address. The form had no bot defenses.
+- **Added:** hidden `website` honeypot, minimum 3s fill-time check (`renderedAt`), email
+  length cap, and Cloudflare Turnstile (verified server-side only when the Pages secret
+  `TURNSTILE_SECRET_KEY` is set; widget renders when `PUBLIC_TURNSTILE_SITE_KEY` is set at build).
+- Honeypot and too-fast hits return success without storing or emailing.
+- **Not done:** double opt-in confirmation, cleanup of the three junk rows, deploy.
+  Merging does not publish; deploy with `pnpm release`.
