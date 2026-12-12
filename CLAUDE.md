@@ -87,7 +87,8 @@ site.
   — schema applied (local and remote)
 - **Env vars in Pages (plain-text):** `FROM_EMAIL=hello@runbeacon.net`,
   `TEAM_NOTIFY_EMAIL=jeremys@codenexus.org` (set in wrangler.toml), `AWS_REGION=us-west-2`
-- **Secrets in Pages:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`
+- **Secrets in Pages (production only):** `AWS_ACCESS_KEY_ID`,
+  `AWS_SECRET_ACCESS_KEY`, `TURNSTILE_SECRET_KEY`
 - **SES production access:** granted (account is out of the sandbox)
 - **IAM user:** `runbeacon-ses` with `AmazonSESFullAccess`
 - **Cloudflare creds:** `.envrc` at project root sets `CLOUDFLARE_API_TOKEN`
@@ -155,6 +156,7 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 
 ## Functional requirements status
 - [x] Email waitlist signup — D1 insert works
+- [x] Waitlist spam protection — honeypot, 3s fill-time check, Turnstile (live 2026-12-12)
 - [x] SES confirmation + team notification emails — verified end to end (2026-12-02)
 - [x] Dark/light theme toggle — session-only
 - [x] Responsive to mobile (hamburger nav, verified at 390px)
@@ -178,6 +180,8 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 ```bash
 pnpm release   # builds + deploys to Cloudflare Pages (load .envrc first)
 ```
+Run it on branch `main`: a detached HEAD or another branch deploys a preview,
+which writes to the production D1 database without Turnstile.
 Secrets (`wrangler pages secret put ...`) must be entered in a normal terminal:
 Claude Code's `!` prefix has no interactive input and stores junk.
 
