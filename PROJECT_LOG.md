@@ -186,3 +186,10 @@
   success. The honeypot name `website` was also open to autofill.
 - **Fix:** the browser sends `elapsedMs`; the honeypot is now `hp_check`.
 - Merging does not publish; deploy with `pnpm release` from `main`.
+
+## Session — 2026-12-12 — Timing fix deployed
+
+- Deployed `main` (696edaa, PR #6) to production and deleted the previous
+  deployment. Supersedes the deploy note in the entry above.
+- A test signup was saved with the new form, then removed along with its log
+  entry. The one outside signup remains.
