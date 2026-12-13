@@ -178,3 +178,11 @@
 1. Before the Spirewick launch email: the compliance todos in `CLAUDE.md`.
 2. `git fetch` over SSH failed (`publickey`) from the Claude Code shell; check
    the key or agent.
+
+## Session — 2026-12-12 — Waitlist could drop real signups
+
+- **Problem:** the fill-time check subtracted the visitor's clock from the
+  server's, so a visitor whose clock ran ahead was silently dropped while seeing
+  success. The honeypot name `website` was also open to autofill.
+- **Fix:** the browser sends `elapsedMs`; the honeypot is now `hp_check`.
+- Merging does not publish; deploy with `pnpm release` from `main`.

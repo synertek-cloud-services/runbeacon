@@ -19,10 +19,10 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGsztlY5kj
       style="flex:1; min-width:220px; padding:13px 16px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:inherit; font-size:14px;"
     />
     <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
-      <label for="websiteInput">Website</label>
-      <input type="text" id="websiteInput" name="website" tabindex="-1" autocomplete="off" />
+      <!-- Honeypot: meaningless name so autofill skips it. -->
+      <label for="hpInput">Leave this field empty</label>
+      <input type="text" id="hpInput" name="hp_check" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
     </div>
-    <input type="hidden" id="renderedAt" name="renderedAt" />
     {siteKey && <div class="cf-turnstile" data-sitekey={siteKey} style="flex-basis:100%; display:flex; justify-content:center;"></div>}
     {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
     <button
@@ -50,8 +50,6 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGsztlY5kj
 
 <script>
   const form     = document.getElementById('waitlistForm') as HTMLFormElement | null;
-  const renderedAtEl = document.getElementById('renderedAt') as HTMLInputElement | null;
-  if (renderedAtEl) renderedAtEl.value = String(Date.now());
   const errorEl  = document.getElementById('formError') as HTMLElement | null;
   const successEl = document.getElementById('successMsg') as HTMLElement | null;
   const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
@@ -76,7 +74,8 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '0x4AAAAAAGsztlY5kj
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        // performance.now() counts from page load and ignores the visitor's clock.
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), elapsedMs: performance.now() }),
       });
 
       const data = await res.json() as { error?: string };

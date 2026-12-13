@@ -39,7 +39,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return json({ error: 'Server configuration error.' }, 500);
   }
 
-  let body: { email?: unknown; website?: unknown; renderedAt?: unknown; 'cf-turnstile-response'?: unknown };
+  let body: { email?: unknown; hp_check?: unknown; elapsedMs?: unknown; 'cf-turnstile-response'?: unknown };
   try {
     body = (await request.json()) as typeof body;
   } catch {
@@ -47,11 +47,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   // Bot traps: return success so bots get no signal. Nothing is stored or emailed.
-  if (typeof body.website === 'string' && body.website.length > 0) {
+  if (typeof body.hp_check === 'string' && body.hp_check.length > 0) {
     return json({ success: true }, 200);
   }
-  const renderedAt = Number(body.renderedAt);
-  if (Number.isFinite(renderedAt) && Date.now() - renderedAt < MIN_FILL_MS) {
+  // Measured by the browser, so a wrong visitor clock cannot matter.
+  const elapsedMs = Number(body.elapsedMs);
+  if (Number.isFinite(elapsedMs) && elapsedMs < MIN_FILL_MS) {
     return json({ success: true }, 200);
   }
 
