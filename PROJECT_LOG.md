@@ -211,3 +211,9 @@
 
 - Beacon's v0.9.0-beta.1 release is a prerelease titled "Technical beta", so the hero badge (`index.astro`) and the enterprise page note now say "technical beta" instead of "public beta". No layout, style, link or other copy changed.
 - Source-only. runbeacon.net is deployed manually; merging the PR does not publish it.
+
+## 2026-12-15 — Beta feedback links in the hero
+
+- Added one line under the hero note linking to the bug and feature issue templates, the beta support guide and private vulnerability reporting, because the site never said where testers report problems. No response times or support levels are promised.
+- No signup form is planned: GitHub issues are the feedback channel.
+- Source-only. runbeacon.net is deployed manually; merging the PR does not publish it.
