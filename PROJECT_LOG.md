@@ -217,3 +217,9 @@
 - Added one line under the hero note linking to the bug and feature issue templates, the beta support guide and private vulnerability reporting, because the site never said where testers report problems. No response times or support levels are promised.
 - No signup form is planned: GitHub issues are the feedback channel.
 - Source-only. runbeacon.net is deployed manually; merging the PR does not publish it.
+
+## 2026-12-15 — Technical-beta wording and feedback links deployed
+
+- Deployed `main` (567866f, PRs #11 and #12) to production with `pnpm release`.
+- Verified live: hero badge reads "TECHNICAL BETA", the feedback line with the four GitHub links is present, and the old "PUBLIC BETA" text is gone. The Spirewick link and "EARLY ACCESS" badge are unchanged. No form remains on the site. The feature, solution and calculator pages and docs.runbeacon.net all load.
+- Note: the release was started from a feature branch and corrected to `main` before deploying; the tree was clean and the deployed commit is `main`'s head.
