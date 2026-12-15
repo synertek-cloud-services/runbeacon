@@ -193,3 +193,10 @@
   deployment. Supersedes the deploy note in the entry above.
 - A test signup was saved with the new form, then removed along with its log
   entry. The one outside signup remains.
+
+## 2026-12-15 — Hosted access moves to Spirewick
+
+- Replaced the hosted signup form with a link to spirewick.com. The live Spirewick homepage says "Now in early access," so the hosted badge now says "EARLY ACCESS."
+- One front door now handles access requests: spirewick.com. Retired this site's waitlist form, subscribe endpoint, email dependency, and launch-email compliance todos. The existing D1 binding and subscriber rows remain; no database or cloud resource was changed.
+- This change is source-only. runbeacon.net is deployed manually; merging the PR will not publish it.
+- Checks: `pnpm check` passed with zero diagnostics; `pnpm build` passed. Searches found no `subscribe` or `WaitlistForm` in `dist`, and no `/api/subscribe` or `WaitlistForm` in `src`. `git diff --check` passed.
