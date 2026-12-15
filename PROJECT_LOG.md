@@ -206,3 +206,8 @@
 - Deployed `main` (7e8d4ad, PR #9) to production with `pnpm release`. Supersedes the "merging will not publish" line in the entry above.
 - Verified live: runbeacon.net shows the "EARLY ACCESS" badge and the "Request hosted access" button linking to spirewick.com. The old waitlist text and form are gone, and the site serves no subscribe endpoint. docs.runbeacon.net is unaffected.
 - Follow-up, not done yet: the email-sending and bot-check secrets on the Pages project and the AWS user behind them are now unused and should be removed.
+
+## 2026-12-15 — Site wording aligned to "technical beta"
+
+- Beacon's v0.9.0-beta.1 release is a prerelease titled "Technical beta", so the hero badge (`index.astro`) and the enterprise page note now say "technical beta" instead of "public beta". No layout, style, link or other copy changed.
+- Source-only. runbeacon.net is deployed manually; merging the PR does not publish it.
