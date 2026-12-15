@@ -18,13 +18,12 @@ in-progress work — not covered here).
 
 ## Naming conventions (critical — don't mix these up)
 - **Beacon RMM** — the product/brand name. Used everywhere the product is
-  named in UI text and email copy: nav logo, page title, hero/body copy,
-  section descriptions, footer credit, email subject lines and body copy.
-  This is the RMM agent (and optional hosted service) people are signing up for.
+  named in UI text: nav logo, page title, hero/body copy, section
+  descriptions and footer credit.
+  This is the RMM agent visitors can self-host or request through Spirewick.
 - **runbeacon** / **runbeacon.net** — the literal domain and project
-  identifier only. Used in URLs, the `hello@runbeacon.net` address, and
-  project config (`package.json` name, `wrangler.toml` name field). Never
-  displayed as a brand/product name in page or email content.
+  identifier only. Used in URLs and project config (`package.json` name,
+  `wrangler.toml` name field). Never displayed as a brand/product name in page content.
 - **beacon** (lowercase) — the OSS repo name on GitHub
   (`synertek-cloud-services/beacon`). Lowercase in URLs and code references only.
 - **rmm.cloud.synertekcs.com** — Synertek's internal Beacon instance. Not
@@ -54,8 +53,8 @@ Cloudflare resources are opt-in, flagged before enabling, and billed by
 Cloudflare directly. "You pay for what you use. Nobody takes a cut."
 
 **Paid options (not the product):** Synertek installation/support (mailto CTA,
-no prices) and Spirewick hosted (waitlist, "not yet launched", no prices).
-The waitlist form lives only in the hosted section.
+no prices) and Spirewick hosted (early access request link, no prices).
+The hosted section links to spirewick.com for access requests.
 
 **License:** AGPL-3.0 (verified from `beacon/LICENSE`). Never say MIT. Don't
 claim "no license key / no phone-home" without checking the code first.
@@ -66,16 +65,11 @@ goes to Cloudflare not the vendor, home/small-biz focus. Don't name them on the
 site.
 
 ## Stack
-- **Framework:** Astro 5 with `@astrojs/cloudflare` adapter (SSR mode for the
-  API route, static for the index page)
+- **Framework:** Astro 5 with `@astrojs/cloudflare` adapter; the site pages are static
 - **Styles:** Tailwind CSS v4 (CSS-first config) for layout utilities; all
   colors via CSS custom properties (`var(--primary)`, `var(--bg)`, etc.)
 - **Fonts:** `@fontsource` packages — Space Grotesk (headings), Inter (body),
   JetBrains Mono (labels/stats/code tags)
-- **Email:** Amazon SES v2 API via `aws4fetch` — SigV4 signing, raw HTTP,
-  no AWS SDK. Region: `us-west-2`. Identity: `runbeacon.net` (verified).
-- **Backend:** Cloudflare Pages Functions via Astro API route
-  (`src/pages/api/subscribe.ts`) — D1 for storage, SES for email
 - **Deploy:** Cloudflare Pages, `synertek-cloud-services` Cloudflare account
 
 - **Repo:** https://github.com/synertek-cloud-services/runbeacon
@@ -92,12 +86,8 @@ site.
 - **Custom domain:** `runbeacon.net` — active
 - **D1 database:** `runbeacon-db` (ID in `wrangler.toml`)
   — schema applied (local and remote)
-- **Env vars in Pages (plain-text):** `FROM_EMAIL=hello@runbeacon.net`,
-  `TEAM_NOTIFY_EMAIL` (set in wrangler.toml), `AWS_REGION=us-west-2`
-- **Secrets in Pages (production only):** `AWS_ACCESS_KEY_ID`,
-  `AWS_SECRET_ACCESS_KEY`, `TURNSTILE_SECRET_KEY`
-- **SES production access:** granted (account is out of the sandbox)
-- **IAM user:** `runbeacon-ses` with `AmazonSESFullAccess`
+- **D1 binding:** Retained in `wrangler.toml` with existing subscriber rows; this
+  site no longer collects access requests.
 - **Cloudflare creds:** `.envrc` at project root sets `CLOUDFLARE_API_TOKEN`
   and `CLOUDFLARE_ACCOUNT_ID` for the synertek account (direnv)
 
@@ -113,14 +103,10 @@ src/
     features.astro              Feature detail; anchors match Nav deep links
     solutions/{home-it,small-business,enterprise}.astro
     calculator.astro            Free-tier cost calculator
-    api/subscribe.ts            POST endpoint — D1 insert + SES emails
-                                export const prerender = false
   components/
     Nav.astro                   Announcement bar, Features mega-menu, Solutions
                                 dropdown, mobile hamburger menu (+ its styles)
     Footer.astro                Shared footer
-    WaitlistForm.astro          Email input + submit, fetch to /api/subscribe,
-                                inline success/error states
   styles/global.css             CSS custom properties (dark/light themes),
                                 @fontsource imports, Tailwind @theme tokens
 public/
@@ -140,20 +126,6 @@ wrangler.toml                   Pages config, D1 binding, plain-text vars
   matches the Beacon RMM product dashboard's shipped default theme
   (`beacon/dashboard/src/style.css` + `theme.ts`) 1:1; light-theme values are
   independently derived (the product itself is dark-only).
-- **SES email pattern:** `AwsClient` from `aws4fetch`, instantiated per-request
-  in `subscribe.ts`. Endpoint: `https://email.${AWS_REGION}.amazonaws.com/v2/email/outbound-emails`.
-  SES v2 JSON body format. Email failures are non-fatal — subscriber already
-  saved in D1 before email attempt.
-- **Email templates:** Dark-theme values from `global.css`, hardcoded as inline
-  styles with `bgcolor` attributes and table layout (email clients don't support
-  CSS vars or web fonts). Background `#0c0e16`, card `#141720`, border
-  `#282d40`, text `#e6e9f5`/`#a2a8c1`, button `#4169e1`, mono label `#2dcfa0`.
-  Logo is `public/email-mark.png` (no SVG in email). Avoid bare domains in body
-  text: Gmail auto-links them in default blue.
-- **Env access:** `(locals as { runtime?: { env?: Env } }).runtime?.env` —
-  Cloudflare adapter pattern.
-- **WaitlistForm:** Uses inline styles (not Tailwind classes) to inherit CSS
-  custom properties. Plain `<script>` with direct DOM IDs.
 
 ## Mobile-first
 Mobile is the priority. Nav collapses to a hamburger below 1100px. Check any
@@ -162,26 +134,16 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 `astro dev` server and screenshot with a script kept in the scratchpad.
 
 ## Functional requirements status
-- [x] Email waitlist signup — D1 insert works
-- [x] Waitlist spam protection — honeypot, 3s fill-time check, Turnstile (live 2026-12-12)
-- [x] SES confirmation + team notification emails — verified end to end (2026-12-02)
 - [x] Dark/light theme toggle — session-only
 - [x] Responsive to mobile (hamburger nav, verified at 390px)
 - [x] Features / Solutions dropdowns and sub-pages
 - [ ] Nav menu content must stay limited to features documented in `beacon/README.md`
 - [x] Deployed to Cloudflare Pages, runbeacon.net
 
-## Compliance todos (before sending launch email — now a Spirewick hosted launch)
-- [ ] Unsubscribe endpoint (`/api/unsubscribe`) + link in launch email
-  (the confirmation email already says "reply and we'll remove you")
-- [ ] Physical mailing address in launch email (CAN-SPAM)
-- [ ] SNS bounce/complaint notifications → email alert
-- Deletion requests: honor by removing row from D1, contact via hello@runbeacon.net
-
 ## Explicitly out of scope for this pass
 - Actual product functionality (agent, dashboard, monitoring)
 - Auth / accounts
-- Anything beyond the waitlist capture
+- Hosted service provisioning and access request handling (on spirewick.com)
 
 ## Deployment
 - Cloudflare Pages project `runbeacon` (runbeacon.net), Synertek Cloudflare account. Deployed manually; Cloudflare shows no git-triggered deploys, so **merging a PR does not publish the site**.
@@ -189,7 +151,7 @@ works: `~/projects/jaydslist/node_modules/.pnpm/playwright-core@*` — run an
 ```bash
 pnpm release   # builds + deploys to Cloudflare Pages (load .envrc first)
 ```
-Run it on branch `main`: a detached HEAD or another branch deploys a preview, which writes to the production D1 database without Turnstile.
+Run it on branch `main`: a detached HEAD or another branch deploys a preview, which can access the retained production D1 binding.
 Secrets (`wrangler pages secret put ...`) must be entered in a normal terminal: an agent shell has no interactive input and stores junk.
 After deploying, verify the change on the live domain and record it in `PROJECT_LOG.md`; if it changes the deploy path, secrets or resources, update `ESTATE.md` by PR.
 
@@ -197,5 +159,3 @@ After deploying, verify the change on the live domain and record it in `PROJECT_
 - Keep Synertek's involvement present but secondary — footer credit is fine,
   don't lead with it in the hero or nav.
 - No `Co-Authored-By` or AI attribution in commits or PR bodies; commits carry Jeremy identity only. Work on a branch and open a PR.
-- Email provider was Resend in session 1, switched to SES in session 2.
-  Do not reintroduce Resend.

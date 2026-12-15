@@ -1,6 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import WaitlistForm from '../components/WaitlistForm.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -228,17 +227,19 @@ import Footer from '../components/Footer.astro';
   <div class="section-inner">
     <div class="section-head">
       <span class="section-tag hosted-tag">// HOSTED BY SPIREWICK</span>
-      <span class="eyebrow hosted-badge">● NOT YET LAUNCHED</span>
+      <span class="eyebrow hosted-badge">● EARLY ACCESS</span>
       <h2>Don't want to maintain your own infrastructure?</h2>
       <p>
         <a href="https://spirewick.com" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline">Spirewick</a> bundles open-source MSP tools, Beacon RMM among them, into a paid hosted service.
         It's the same open-source software, but we run the Cloudflare side for
-        you, so there's no account to set up and nothing to maintain. It isn't
-        live yet. Leave your email and we'll let you know when it opens.
+        you, so there's no account to set up and nothing to maintain.
+        Spirewick hosted Beacon RMM is in early access. Request access on spirewick.com.
       </p>
     </div>
 
-    <WaitlistForm />
+    <a href="https://spirewick.com" class="btn-primary" target="_blank" rel="noopener noreferrer">
+      Request hosted access
+    </a>
     <p class="form-note">
       Rather run it on your own Cloudflare account, free?
       <a href="https://github.com/synertek-cloud-services/beacon" target="_blank" rel="noopener noreferrer">Get Beacon on GitHub →</a>
