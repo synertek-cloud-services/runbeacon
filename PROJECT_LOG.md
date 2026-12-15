@@ -200,3 +200,9 @@
 - One front door now handles access requests: spirewick.com. Retired this site's waitlist form, subscribe endpoint, email dependency, and launch-email compliance todos. The existing D1 binding and subscriber rows remain; no database or cloud resource was changed.
 - This change is source-only. runbeacon.net is deployed manually; merging the PR will not publish it.
 - Checks: `pnpm check` passed with zero diagnostics; `pnpm build` passed. Searches found no `subscribe` or `WaitlistForm` in `dist`, and no `/api/subscribe` or `WaitlistForm` in `src`. `git diff --check` passed.
+
+## 2026-12-15 — Hosted-access change deployed
+
+- Deployed `main` (7e8d4ad, PR #9) to production with `pnpm release`. Supersedes the "merging will not publish" line in the entry above.
+- Verified live: runbeacon.net shows the "EARLY ACCESS" badge and the "Request hosted access" button linking to spirewick.com. The old waitlist text and form are gone, and the site serves no subscribe endpoint. docs.runbeacon.net is unaffected.
+- Follow-up, not done yet: the email-sending and bot-check secrets on the Pages project and the AWS user behind them are now unused and should be removed.
